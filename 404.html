@@ -1,106 +1,193 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html class="dark" lang="en">
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>404 - Not Found</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>404 — Telemetry Lost — Anirudh Sahu</title>
+  <meta name="description" content="404 - Packet drifted outside orbital range." />
   <link rel="icon" type="image/png" href="assets/web_logo.png" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN + Configuration -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#2a2a2c",
+            "secondary-fixed": "#ffddb8",
+            "primary-fixed": "#ffdbd1",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#3b0900",
+            "on-tertiary": "#003914",
+            "secondary": "#ffb95f",
+            "on-tertiary-fixed-variant": "#005320",
+            "surface-container-lowest": "#0e0e10",
+            "primary-fixed-dim": "#ffb5a1",
+            "surface-variant": "#353437",
+            "inverse-surface": "#e5e1e4",
+            "background": "#131315",
+            "tape-cream": "rgba(255, 247, 214, 0.45)",
+            "outline-variant": "#59413b",
+            "tertiary-container": "#13a74a",
+            "primary-container": "#f1643c",
+            "error-container": "#93000a",
+            "on-surface-variant": "#e1bfb7",
+            "inverse-primary": "#ad330e",
+            "code-green": "#40C463",
+            "surface-container-highest": "#353437",
+            "on-tertiary-container": "#003210",
+            "outline": "#a88a82",
+            "on-primary-fixed-variant": "#882000",
+            "surface-tint": "#ffb5a1",
+            "on-primary": "#601400",
+            "surface-carbon": "#0E0E10",
+            "surface-carbon-subtle": "#1C1917",
+            "surface": "#131315",
+            "on-background": "#e5e1e4",
+            "secondary-fixed-dim": "#ffb95f",
+            "surface-carbon-elevated": "#141417",
+            "on-secondary-fixed": "#2a1700",
+            "tertiary-fixed-dim": "#5edf7a",
+            "surface-container": "#201f21",
+            "slate-line": "#2E2E35",
+            "inverse-on-surface": "#313032",
+            "paper-cream-muted": "#F5EED0",
+            "surface-container-low": "#1b1b1d",
+            "on-secondary": "#472a00",
+            "surface-bright": "#39393b",
+            "amber-highlight": "#F59E0B",
+            "on-error-container": "#ffdad6",
+            "secondary-container": "#ee9800",
+            "terracotta-accent": "#E85D36",
+            "on-tertiary-fixed": "#002108",
+            "charcoal-ink": "#18181B",
+            "on-surface": "#e5e1e4",
+            "on-secondary-fixed-variant": "#653e00",
+            "primary": "#ffb5a1",
+            "tertiary": "#5edf7a",
+            "on-error": "#690005",
+            "surface-dim": "#131315",
+            "paper-cream": "#FFF7D6",
+            "on-primary-container": "#541000",
+            "on-secondary-container": "#5b3800",
+            "tertiary-fixed": "#7bfc94"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-3xl": "64px",
+            "gutter": "24px",
+            "space-sm": "12px",
+            "space-2xl": "48px",
+            "space-xl": "32px",
+            "space-xs": "8px",
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-xxs": "4px",
+            "space-4xl": "96px",
+            "container-max": "860px"
+          },
+          fontFamily: {
+            "display-hero": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "hand-drawn-accent": ["Inter"],
+            "body-lg": ["Inter"],
+            "code-base": ["JetBrains Mono"],
+            "badge-label": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "display-hero-mobile": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
-  <div class="page">
-    <header class="header">
-      <div class="header-inner">
-        <a class="brand" href="./">
-          <img src="assets/as%20logo.png" alt="Logo" class="brand-logo" />
-          <span>aspartic</span>
-        </a>
-        <nav class="nav" id="mainNav">
-          <a href="./">Home</a>
-          <a href="projects.html">Projects</a>
-          <a href="research.html">Research</a>
-          <a href="blogs.html">Blogs</a>
-        </nav>
-        <div class="header-actions">
-          <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
+<body class="bg-surface-carbon text-on-surface font-body-md text-body-md antialiased min-h-screen relative selection:bg-terracotta-accent selection:text-paper-cream flex flex-col justify-between">
+  <div class="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#2E2E35_1px,transparent_1px)] [background-size:24px_24px] z-0"></div>
+
+  <!-- FLOATING PILL HEADER -->
+  <header class="fixed top-0 w-full z-50 flex items-center justify-center pt-space-md px-gutter pointer-events-none">
+    <div class="h-16 w-full max-w-container-max mx-auto flex items-center justify-between pointer-events-auto bg-surface-container-lowest/80 backdrop-blur-xl rounded-full px-space-md shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)] border border-slate-line/50">
+      <a href="./" class="flex items-center gap-space-xs hover:opacity-80 transition-opacity">
+        <span class="w-2 h-2 rounded-full bg-code-green animate-pulse"></span>
+        <span class="font-code-base text-code-base text-on-surface-variant font-medium">aspartic.sys</span>
+      </a>
+
+      <nav class="flex items-center gap-space-xxs p-1 rounded-full bg-surface-carbon/60 overflow-x-auto no-scrollbar">
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="./">About</a>
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="projects.html">Projects</a>
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="research.html">Research</a>
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="blogs.html">Blogs</a>
+      </nav>
+
+      <div class="flex items-center gap-space-xs sm:gap-space-sm">
+        <a class="px-3 sm:px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-headline-md text-body-sm font-semibold hover:bg-terracotta-accent transition-all duration-200 shadow-sm whitespace-nowrap" href="https://x.com/Aspartic2314" rel="noopener" target="_blank">Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE CONTAINER -->
+  <main class="relative z-10 w-full pt-32 pb-16 flex-1 flex items-center justify-center">
+    <div class="w-full max-w-container-max mx-auto px-gutter flex flex-col items-center text-center">
+
+      <!-- 404 Polaroid / Memo Sheet -->
+      <div class="relative bg-paper-cream text-charcoal-ink p-space-xl sm:p-space-2xl rounded-xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8)] border border-[#e8dfbe] max-w-lg w-full transform -rotate-1 hover:rotate-0 transition-transform duration-300">
+        <!-- Washi Tape Clip -->
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-28 h-7 bg-tape-cream backdrop-blur-sm pointer-events-none washi-tape-1 rotate-1"></div>
+
+        <div class="w-16 h-16 rounded-full bg-surface-carbon-elevated mx-auto flex items-center justify-center mb-space-md shadow-inner text-terracotta-accent">
+          <span class="material-symbols-outlined text-[36px]">satellite_alt</span>
+        </div>
+
+        <span class="font-code-base text-badge-label px-2.5 py-1 rounded bg-neutral-200 text-neutral-800 uppercase tracking-widest font-bold">
+          ERROR // 404_TELEMETRY_LOST
+        </span>
+
+        <h1 class="font-display-hero text-3xl sm:text-4xl font-bold text-neutral-900 mt-3 tracking-tight">
+          Drifted off into deep space.
+        </h1>
+
+        <p class="font-body-md text-neutral-700 mt-2 leading-relaxed">
+          The packet or route you requested doesn't exist on this node coordinates. Let's re-establish safe telemetry on home ground.
+        </p>
+
+        <div class="mt-space-lg flex items-center justify-center gap-3">
+          <a href="./" class="px-5 py-2.5 rounded-full bg-terracotta-accent text-paper-cream font-code-base text-body-sm font-semibold hover:bg-neutral-900 transition-colors shadow-md flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            <span>Return to Station</span>
+          </a>
         </div>
       </div>
-    </header>
 
-    <div class="shell">
-      <div aria-hidden class="side-rail left"></div>
-      <div aria-hidden class="side-rail right"></div>
-      <main class="frame">
-        <div aria-hidden class="band-grid"></div>
-
-        <section class="block">
-          <div class="coming-soon">
-            <div class="coming-soon-icon">🛸</div>
-            <h2>404 - Page Not Found</h2>
-            <p>It seems you've drifted off into deep space. The page you're looking for doesn't exist.</p>
-            <div style="margin-top: 2rem;">
-                <a href="./" class="chip" style="font-weight: 600;">Return Home</a>
-            </div>
-          </div>
-        </section>
-
-        <footer class="footer">
-          <p>© 2026 AnirudhS aka aspartic</p>
-          <p>Built with love, LLMs and Coffee</p>
-        </footer>
-
-        <div aria-hidden class="band-grid bottom"></div>
-      </main>
     </div>
-  </div>
+  </main>
 
-  <div class="pixel-pet" aria-label="Sleeping pixel cat" onclick="petMeow()">
-    <div id="petMeow" class="pet-meow">Meow!</div>
-    <div class="pet-body">
-      <div class="pet-tail"></div>
-      <div class="pet-ears"></div>
-      <div class="pet-eyes">
-        <div class="eye"></div>
-        <div class="eye"></div>
-      </div>
-      <div class="pet-mouth"></div>
+  <!-- GLOBAL FOOTER -->
+  <footer class="relative z-10 w-full overflow-hidden bg-surface-container-lowest border-t border-slate-line/40">
+    <div class="w-full max-w-container-max mx-auto px-gutter py-space-lg flex flex-col sm:flex-row items-center justify-between text-on-surface-variant font-body-sm text-body-sm opacity-60 gap-2 text-center">
+      <p>© 2026 Anirudh Sahu (aspartic) · Crafted with carbon, paper, and code</p>
+      <p class="font-code-base text-badge-label tracking-widest uppercase text-terracotta-accent">ORBITAL_STABLE // 404</p>
     </div>
-    <div class="pet-zzzs">
-      <span>z</span>
-      <span>z</span>
-      <span>z</span>
-    </div>
-  </div>
-
-  <script>
-    // Minimal script for theme and pet on 404 page
-    (function () {
-      const root = document.documentElement;
-      const stored = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (stored === 'dark' || (!stored && prefersDark)) root.classList.add('dark');
-
-      window.petMeow = () => {
-        const bubble = document.getElementById('petMeow');
-        if (bubble) {
-          bubble.style.display = 'block';
-          bubble.style.animation = 'none';
-          bubble.offsetHeight;
-          bubble.style.animation = 'meow-fade 2s forwards';
-          setTimeout(() => { bubble.style.display = 'none'; }, 2000);
-        }
-      };
-    })();
-  </script>
+  </footer>
 </body>
 
 </html>

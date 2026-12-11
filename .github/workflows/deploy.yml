@@ -24,12 +24,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Generate Config File
+      - name: Prepare portfolio redirects
         run: |
-          echo "const CONFIG = {" > config.js
-          echo "  LASTFM_API_KEY: '${{ secrets.LASTFM_API_KEY }}'," >> config.js
-          echo "  LASTFM_USER: '${{ secrets.LASTFM_USER }}'" >> config.js
-          echo "};" >> config.js
+          mkdir -p _site
+          for page in index projects blogs research 404; do
+            cp redirect/index.html "_site/$page.html"
+          done
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -37,7 +37,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: _site
           
       - name: Deploy to GitHub Pages
         id: deployment

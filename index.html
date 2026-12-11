@@ -1,529 +1,1056 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html class="dark" lang="en">
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Anirudh Sahu</title>
-  <meta name="description" content="Anirudh Sahu — ECE student exploring machine learning and development." />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Anirudh Sahu — Crafted Devfolio</title>
+  <meta name="description" content="Anirudh Sahu — ECE student at NIT Silchar exploring machine learning and full-stack development." />
   <meta property="og:title" content="Anirudh Sahu — ECE · ML & dev" />
-  <meta property="og:description" content="Anirudh Sahu — ECE student exploring machine learning and development." />
+  <meta property="og:description" content="Anirudh Sahu — ECE student at NIT Silchar exploring machine learning and full-stack development." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/web_logo.png" />
-  <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/png" href="assets/web_logo.png" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN + Configuration -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#2a2a2c",
+            "secondary-fixed": "#ffddb8",
+            "primary-fixed": "#ffdbd1",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#3b0900",
+            "on-tertiary": "#003914",
+            "secondary": "#ffb95f",
+            "on-tertiary-fixed-variant": "#005320",
+            "surface-container-lowest": "#0e0e10",
+            "primary-fixed-dim": "#ffb5a1",
+            "surface-variant": "#353437",
+            "inverse-surface": "#e5e1e4",
+            "background": "#131315",
+            "tape-cream": "rgba(255, 247, 214, 0.45)",
+            "outline-variant": "#59413b",
+            "tertiary-container": "#13a74a",
+            "primary-container": "#f1643c",
+            "error-container": "#93000a",
+            "on-surface-variant": "#e1bfb7",
+            "inverse-primary": "#ad330e",
+            "code-green": "#40C463",
+            "surface-container-highest": "#353437",
+            "on-tertiary-container": "#003210",
+            "outline": "#a88a82",
+            "on-primary-fixed-variant": "#882000",
+            "surface-tint": "#ffb5a1",
+            "on-primary": "#601400",
+            "surface-carbon": "#0E0E10",
+            "surface-carbon-subtle": "#1C1917",
+            "surface": "#131315",
+            "on-background": "#e5e1e4",
+            "secondary-fixed-dim": "#ffb95f",
+            "surface-carbon-elevated": "#141417",
+            "on-secondary-fixed": "#2a1700",
+            "tertiary-fixed-dim": "#5edf7a",
+            "surface-container": "#201f21",
+            "slate-line": "#2E2E35",
+            "inverse-on-surface": "#313032",
+            "paper-cream-muted": "#F5EED0",
+            "surface-container-low": "#1b1b1d",
+            "on-secondary": "#472a00",
+            "surface-bright": "#39393b",
+            "amber-highlight": "#F59E0B",
+            "on-error-container": "#ffdad6",
+            "secondary-container": "#ee9800",
+            "terracotta-accent": "#E85D36",
+            "on-tertiary-fixed": "#002108",
+            "charcoal-ink": "#18181B",
+            "on-surface": "#e5e1e4",
+            "on-secondary-fixed-variant": "#653e00",
+            "primary": "#ffb5a1",
+            "tertiary": "#5edf7a",
+            "on-error": "#690005",
+            "surface-dim": "#131315",
+            "paper-cream": "#FFF7D6",
+            "on-primary-container": "#541000",
+            "on-secondary-container": "#5b3800",
+            "tertiary-fixed": "#7bfc94"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-3xl": "64px",
+            "gutter": "24px",
+            "space-sm": "12px",
+            "space-2xl": "48px",
+            "space-xl": "32px",
+            "space-xs": "8px",
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-xxs": "4px",
+            "space-4xl": "96px",
+            "container-max": "860px"
+          },
+          fontFamily: {
+            "display-hero": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "hand-drawn-accent": ["Inter"],
+            "body-lg": ["Inter"],
+            "code-base": ["JetBrains Mono"],
+            "badge-label": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "display-hero-mobile": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
-  <div class="page">
-    <!-- Global Header: Navigation and Theme controls -->
-    <header class="header">
-      <div class="header-inner">
-        <a class="brand" href="./">
-          <img src="assets/as%20logo.png" alt="Logo" class="brand-logo" />
-          <span>aspartic</span>
+<body class="bg-cutting-mat text-[var(--color-on-mat)] min-h-screen relative selection:bg-[var(--color-accent)] selection:text-[var(--color-paper)] overflow-x-clip">
+  <!-- SVG FILTERS FOR TACTILE CHALK & TEXTURE EFFECTS -->
+  <svg aria-hidden="true" class="pointer-events-none absolute -top-[9999px] -left-[9999px] w-0 h-0 overflow-hidden">
+    <defs>
+      <filter id="cat-chalk" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03 0.04" numOctaves="2" seed="11" result="wobble"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="3" result="grain"></feTurbulence>
+        <feColorMatrix type="luminanceToAlpha" in="grain" result="grainA"></feColorMatrix>
+        <feComponentTransfer in="grainA" result="grainMask">
+          <feFuncA type="linear" slope="1.8" intercept="-0.08"></feFuncA>
+        </feComponentTransfer>
+        <feComposite in="rough" in2="grainMask" operator="in"></feComposite>
+      </filter>
+      <filter id="cat-chalk-echo" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028 0.038" numOctaves="2" seed="27" result="wobble"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
+        <feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="3" seed="17" result="grain"></feTurbulence>
+        <feColorMatrix type="luminanceToAlpha" in="grain" result="grainA"></feColorMatrix>
+        <feComponentTransfer in="grainA" result="grainMask">
+          <feFuncA type="linear" slope="1.7" intercept="-0.22"></feFuncA>
+        </feComponentTransfer>
+        <feComposite in="rough" in2="grainMask" operator="in"></feComposite>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- FLOATING PILL HEADER -->
+  <header class="sticky top-0 z-40 mx-auto mb-4 sm:mb-6 flex w-full justify-center drop-shadow-[0_6px_12px_var(--color-shadow)] pt-3 px-3 sm:px-4">
+    <div class="relative max-w-full">
+      <nav class="relative z-10 flex max-w-full flex-nowrap items-center justify-center gap-1 sm:gap-1.5 overflow-x-auto px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[rgba(33,33,33,0.85)] backdrop-blur-md border border-[rgba(255,255,255,0.08)] shadow-[0_6px_20px_rgba(0,0,0,0.45)] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <a href="#profile" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-full text-white bg-[rgba(255,255,255,0.12)] hover:bg-[rgba(255,255,255,0.18)] transition-all">About</a>
+        <a href="#lately" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-full text-[rgba(245,236,227,0.7)] hover:text-white transition-all">Lately</a>
+        <a href="#experience" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-full text-[rgba(245,236,227,0.7)] hover:text-white transition-all">Experience</a>
+        <a href="projects.html" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-full text-[rgba(245,236,227,0.7)] hover:text-white transition-all">Projects</a>
+        <a href="research.html" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-full text-[rgba(245,236,227,0.7)] hover:text-white transition-all">Research</a>
+        <a href="blogs.html" class="px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-full text-[rgba(245,236,227,0.7)] hover:text-white transition-all">Blogs</a>
+        
+        <a href="https://x.com/Aspartic2314" target="_blank" rel="noopener noreferrer" class="group relative inline-flex items-center justify-center rounded-full px-3 py-1 text-xs sm:text-sm font-hand text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] transition-all shadow-[1px_2px_0_var(--color-shadow)] hover:scale-105 active:scale-95 ml-1">
+          <span>connect ↗</span>
         </a>
-        <nav class="nav" id="mainNav">
-          <a href="./" class="active">Home</a>
-          <a href="projects.html">Projects</a>
-          <a href="research.html">Research</a>
-          <a href="blogs.html">Blogs</a>
-        </nav>
-        <button class="cm-hint" onclick="openPalette()" aria-label="Search">
-          <span>Search...</span>
-          <kbd>Ctrl K</kbd>
+
+        <button onclick="openPalette()" aria-label="Open Command Palette (Ctrl+K)" title="Command Palette (Ctrl+K)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[rgba(255,255,255,0.06)] hover:bg-[var(--color-accent)] text-white flex items-center justify-center transition-colors ml-0.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[14px] sm:text-[16px]">terminal</span>
         </button>
-        <div class="header-actions">
-          <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CANVAS CONTAINER -->
+  <main class="relative z-10 w-full pt-2 sm:pt-4">
+    <!-- PROFILE SECTION -->
+    <section id="profile" aria-labelledby="profile-heading" class="relative z-30 pt-2 sm:pt-4 max-w-[var(--content-max)] mx-auto px-4 mb-14 sm:mb-20">
+      <span id="about" class="absolute -top-20 pointer-events-none"></span>
+      
+      <!-- Interactive Cat Doodle -->
+      <div aria-label="Click!" class="cat-doodle select-none outline-none active:scale-95 absolute -bottom-20 right-2 sm:-bottom-24 sm:right-3 lg:-bottom-28 lg:right-2 z-40 w-20 sm:w-24 lg:w-[9.5rem] opacity-80 hover:opacity-100 transition-all pointer-events-auto cursor-pointer" id="catDoodleBtn" role="button" style="transform:rotate(-4deg);transform-origin:50% 50%;pointer-events:auto" tabindex="0"><div class="cat-bubble" id="catBubble">meow! 🐾</div><svg aria-hidden="true" class="h-full w-full overflow-visible text-[var(--color-on-mat)] pointer-events-auto" fill="none" role="presentation" viewbox="0 0 250 155"><title>Click!</title><rect fill="currentColor" height="155" opacity="0.001" pointer-events="all" width="250" x="0" y="0"></rect><defs><filter height="150%" id="cat-chalk" width="150%" x="-25%" y="-25%"><feturbulence basefrequency="0.03 0.04" numoctaves="2" result="wobble" seed="11" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="wobble" result="rough" scale="3.5" xchannelselector="R" ychannelselector="G"></fedisplacementmap><feturbulence basefrequency="0.8" numoctaves="3" result="grain" seed="3" type="fractalNoise"></feturbulence><fecolormatrix in="grain" result="grainA" type="luminanceToAlpha"></fecolormatrix><fecomponenttransfer in="grainA" result="grainMask"><fefunca intercept="-0.08" slope="1.8" type="linear"></fefunca></fecomponenttransfer><fecomposite in="rough" in2="grainMask" operator="in"></fecomposite></filter><filter height="150%" id="cat-chalk-echo" width="150%" x="-25%" y="-25%"><feturbulence basefrequency="0.028 0.038" numoctaves="2" result="wobble" seed="27" type="fractalNoise"></feturbulence><fedisplacementmap in="SourceGraphic" in2="wobble" result="rough" scale="5" xchannelselector="R" ychannelselector="G"></fedisplacementmap><feturbulence basefrequency="1" numoctaves="3" result="grain" seed="17" type="fractalNoise"></feturbulence><fecolormatrix in="grain" result="grainA" type="luminanceToAlpha"></fecolormatrix><fecomponenttransfer in="grainA" result="grainMask"><fefunca intercept="-0.22" slope="1.7" type="linear"></fefunca></fecomponenttransfer><fecomposite in="rough" in2="grainMask" operator="in"></fecomposite></filter></defs><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6"><g filter="url(#cat-chalk-echo)" opacity="0.22" transform="translate(1.4 -1)"><path d="M114 58c30 2 60 14 78 34 12 13 8 31-9 35-24 6-54 6-78 2"></path><path d="M52 90c-7 11-7 24 1 34 8 5 24 5 49 3"></path><path d="M170 96c8 8 11 19 8 28" stroke-width="3"></path><path d="M68 127c0-5 4-9 8-9s8 4 8 9" stroke-width="3.8"></path><path d="M76 121v5" stroke-width="2.4"></path><path d="M88 127c0-5 4-9 8-9s8 4 8 9" stroke-width="3.8"></path><path d="M96 121v5" stroke-width="2.4"></path><g class="cat-string"><path d="M48 133c5 1 10-1 13-4" stroke-width="2.6"></path></g><g class="cat-yarn"><circle cx="36" cy="128" r="12"></circle><path d="M26 121c7 2 13 8 16 15" stroke-width="2.6"></path><path d="M30 117c4 5 7 12 7 19" stroke-width="2.6"></path><path d="M25 133c7-3 14-2 19 2" stroke-width="2.6"></path></g><g class="cat-tail"><path d="M188 120c19 4 33-6 33-22 0-13-9-21-18-19-6 2-9 8-6 13"></path></g><g transform="translate(-4 -12) scale(0.82)"><g class="cat-head"><path d="M67 79c-5-21-6-34-3-42l22 21c13-6 30-6 43 1l19-22c3 9 2 23-2 41 12 17 9 39-8 50-18 11-48 11-65-1-16-12-18-33-6-48Z"></path><path d="M76 62c4 5 7 9 9 13" stroke-width="3"></path><path d="M139 61c-3 5-6 9-8 13" stroke-width="3"></path><path d="M83 95c3-6 7-9 11-9s7 3 9 8"></path><path d="M114 94c3-6 7-9 11-9s7 3 8 8"></path><path d="M103 108l5 5 5-6" stroke-width="3.6"></path><path d="M108 113c0 5-4 8-8 8s-6-2-7-4" stroke-width="3.4"></path><path d="M108 113c1 5 5 8 9 7 3 0 5-2 6-4" stroke-width="3.4"></path><path d="M60 101c-9-3-18-5-26-5" stroke-width="3"></path><path d="M60 111c-9 1-18 3-25 7" stroke-width="3"></path><path d="M155 100c9-4 18-6 26-6" stroke-width="3"></path><path d="M155 110c9 1 18 4 25 8" stroke-width="3"></path></g></g></g><g filter="url(#cat-chalk)"><path d="M114 58c30 2 60 14 78 34 12 13 8 31-9 35-24 6-54 6-78 2"></path><path d="M52 90c-7 11-7 24 1 34 8 5 24 5 49 3"></path><path d="M170 96c8 8 11 19 8 28" stroke-width="3"></path><path d="M68 127c0-5 4-9 8-9s8 4 8 9" stroke-width="3.8"></path><path d="M76 121v5" stroke-width="2.4"></path><path d="M88 127c0-5 4-9 8-9s8 4 8 9" stroke-width="3.8"></path><path d="M96 121v5" stroke-width="2.4"></path><g class="cat-string"><path d="M48 133c5 1 10-1 13-4" stroke-width="2.6"></path></g><g class="cat-yarn"><circle cx="36" cy="128" r="12"></circle><path d="M26 121c7 2 13 8 16 15" stroke-width="2.6"></path><path d="M30 117c4 5 7 12 7 19" stroke-width="2.6"></path><path d="M25 133c7-3 14-2 19 2" stroke-width="2.6"></path></g><g class="cat-tail"><path d="M188 120c19 4 33-6 33-22 0-13-9-21-18-19-6 2-9 8-6 13"></path></g><g transform="translate(-4 -12) scale(0.82)"><g class="cat-head"><path d="M67 79c-5-21-6-34-3-42l22 21c13-6 30-6 43 1l19-22c3 9 2 23-2 41 12 17 9 39-8 50-18 11-48 11-65-1-16-12-18-33-6-48Z"></path><path d="M76 62c4 5 7 9 9 13" stroke-width="3"></path><path d="M139 61c-3 5-6 9-8 13" stroke-width="3"></path><path d="M83 95c3-6 7-9 11-9s7 3 9 8"></path><path d="M114 94c3-6 7-9 11-9s7 3 8 8"></path><path d="M103 108l5 5 5-6" stroke-width="3.6"></path><path d="M108 113c0 5-4 8-8 8s-6-2-7-4" stroke-width="3.4"></path><path d="M108 113c1 5 5 8 9 7 3 0 5-2 6-4" stroke-width="3.4"></path><path d="M60 101c-9-3-18-5-26-5" stroke-width="3"></path><path d="M60 111c-9 1-18 3-25 7" stroke-width="3"></path><path d="M155 100c9-4 18-6 26-6" stroke-width="3"></path><path d="M155 110c9 1 18 4 25 8" stroke-width="3"></path></g></g></g></g></svg></div>
+
+      <div class="flex flex-col gap-4 sm:gap-5 lg:grid lg:grid-cols-[minmax(0,10.5rem)_1fr] lg:items-start lg:gap-x-6 lg:gap-y-5">
+        
+        <!-- CHILD 0: Left Polaroid + Right Header & Stamps -->
+        <div class="flex items-start gap-3 lg:contents">
+          
+          <!-- Polaroid Photo with Pushpin -->
+          <div class="w-fit shrink-0 lg:col-start-1 lg:row-start-1 lg:row-span-3">
+            <div class="relative bg-[var(--color-paper)] p-1.5 pb-5 sm:p-2 sm:pb-6 shadow-[4px_6px_0_var(--color-shadow)] w-fit shrink-0 rotate-[-3deg] lg:rotate-[-4deg] lg:pb-7 hover-sm-shake transition-transform cursor-pointer">
+              <!-- Pushpin at top -->
+              <div aria-hidden="true" class="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-4 -translate-x-1/2 rotate-[12deg] animate-sm-pin">
+                <div class="mx-auto h-2.5 w-2.5 rounded-full bg-[var(--color-accent)] shadow-[0_1px_2px_var(--color-shadow)]"></div>
+                <div class="mx-auto h-1.5 w-0.5 bg-[var(--color-ink-subtle)]"></div>
+              </div>
+              
+              <!-- Photo Container -->
+              <div class="overflow-hidden border border-[var(--color-paper-muted)] bg-[var(--color-polaroid-placeholder)] aspect-square">
+                <img alt="Anirudh Sahu" class="h-16 w-16 object-cover sm:h-20 sm:w-20 lg:h-[8.5rem] lg:w-[8.5rem]" src="assets/pp.jpg" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCNShpeK1ChFldjuFH1ntAwoQPDyzI_ImnfIHYTGPlccHdn52AZlZD608JiOIH-wsuGVRPxzfNHQVvYWzC0z43o05KpJaONeZP5pMFx1jAHh4l4NUi8SB1MWFtaQ6LdO-2Zl9rIsidwtnzYJlt_0C2YYV7ceHV6LVsxQCB5u6UDgOZ_mqKu3YsijpGcbXHTAYJ_bltbo5QQM4lXPqZUTdjvPC1Pla89kTB_Miv0NKMItNokncWWUAk';" />
+              </div>
+              
+              <div class="mt-2 flex items-center justify-between px-0.5 text-[9px] sm:text-[10px] font-mono text-[var(--color-ink-subtle)] tracking-wider">
+                <span>ANIRUDH_S.JPG</span>
+                <span>2026.SH</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Right: Name + Social Action Stamps -->
+          <div class="min-w-0 flex-1 lg:col-start-2 lg:row-start-1">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 lg:items-start lg:gap-x-3">
+              <h1 class="col-start-1 row-start-1 min-w-0 text-xl font-semibold leading-none tracking-tight text-shadow-on-mat text-[var(--color-heading-on-mat)] sm:text-2xl lg:text-3xl" id="profile-heading">
+                Anirudh Sahu
+              </h1>
+
+              <!-- Action Stamps -->
+              <div class="col-start-2 row-start-1 self-center lg:self-start">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <!-- LinkedIn -->
+                  <a aria-label="LinkedIn" class="group relative inline-flex items-center justify-center rounded-full bg-[var(--color-paper)] shadow-[1px_2px_0_var(--color-shadow)] transition-all duration-200 hover:shadow-[2px_4px_0_var(--color-shadow)] h-7 w-7 sm:h-8 sm:w-8 hover:scale-110 active:scale-95" href="https://www.linkedin.com" rel="noopener noreferrer" target="_blank" style="transform:rotate(-3deg)">
+                    <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[var(--color-accent)]"></span>
+                    <svg class="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[var(--color-accent)]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  </a>
+
+                  <!-- GitHub -->
+                  <a aria-label="GitHub" class="group relative inline-flex items-center justify-center rounded-full bg-[var(--color-paper)] shadow-[1px_2px_0_var(--color-shadow)] transition-all duration-200 hover:shadow-[2px_4px_0_var(--color-shadow)] h-7 w-7 sm:h-8 sm:w-8 hover:scale-110 active:scale-95" href="https://github.com/aspartic-gthb" rel="noopener noreferrer" target="_blank" style="transform:rotate(4deg)">
+                    <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[var(--color-accent)]"></span>
+                    <svg class="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[var(--color-accent)]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                  </a>
+
+                  <!-- X -->
+                  <a aria-label="X / Twitter" class="group relative inline-flex items-center justify-center rounded-full bg-[var(--color-paper)] shadow-[1px_2px_0_var(--color-shadow)] transition-all duration-200 hover:shadow-[2px_4px_0_var(--color-shadow)] h-7 w-7 sm:h-8 sm:w-8 hover:scale-110 active:scale-95" href="https://x.com/Aspartic2314" rel="noopener noreferrer" target="_blank" style="transform:rotate(-2deg)">
+                    <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[var(--color-accent)]"></span>
+                    <svg class="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[var(--color-accent)]" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+
+                  <!-- Email -->
+                  <a aria-label="Email" class="group relative inline-flex items-center justify-center rounded-full bg-[var(--color-paper)] shadow-[1px_2px_0_var(--color-shadow)] transition-all duration-200 hover:shadow-[2px_4px_0_var(--color-shadow)] h-7 w-7 sm:h-8 sm:w-8 hover:scale-110 active:scale-95" href="mailto:aspartic.connect@gmail.com" style="transform:rotate(3deg)">
+                    <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-dashed border-[var(--color-accent)]"></span>
+                    <svg class="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4 text-[var(--color-accent)]" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Desktop Tagline -->
+              <p class="col-start-1 row-start-2 mt-2 hidden font-hand leading-snug text-[var(--color-accent-on-mat)] lg:block lg:text-lg">
+                <span class="inline-block">
+                  <span class="inline-block">ECE @ NIT Silchar</span>
+                  <span class="inline-block mx-1.5 opacity-70">·</span>
+                </span>
+                <span class="inline-block">
+                  <span class="inline-block">ML &amp; Agentic Systems</span>
+                  <span class="inline-block mx-1.5 opacity-70">·</span>
+                </span>
+                <span class="inline-block">
+                  <span class="inline-block">GDG &amp; ML Club NITS</span>
+                  <span class="inline-block mx-1.5 opacity-70">·</span>
+                </span>
+                <span class="inline-block">
+                  <span class="inline-block">turning caffeine into code</span>
+                </span>
+              </p>
+            </div>
+
+            <!-- Mobile Tagline -->
+            <p class="mt-2 text-sm font-hand leading-snug text-[var(--color-accent-on-mat)] lg:hidden">
+              <span class="block space-y-0.5">
+                <span class="block">· ECE @ NIT Silchar (Class of 2029)</span>
+                <span class="block">· ML &amp; Agentic Systems Builder</span>
+                <span class="block">· Executive Member @ ML Club &amp; GDG NITS</span>
+                <span class="block">· turning caffeine into code</span>
+              </span>
+            </p>
+
+            <!-- Continuous Ticker Tape Marquee -->
+            <div class="mt-3 overflow-hidden rounded-md bg-[rgba(247,239,230,0.06)] border border-[rgba(255,255,255,0.06)] py-1 text-xs font-mono text-[var(--color-on-mat)]/80 select-none">
+              <div class="animate-ticker-tape whitespace-nowrap">
+                <span class="inline-flex items-center gap-3 pr-6">
+                  <span>⚡ ECE Undergrad @ NIT Silchar</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>ML &amp; Autonomous Agents</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>GDG Cloud &amp; ML Club Web Lead</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>Open Source Contributor</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>Crafting Tactile Interactive Web</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                </span>
+                <span class="inline-flex items-center gap-3 pr-6">
+                  <span>⚡ ECE Undergrad @ NIT Silchar</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>ML &amp; Autonomous Agents</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>GDG Cloud &amp; ML Club Web Lead</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>Open Source Contributor</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                  <span>Crafting Tactile Interactive Web</span>
+                  <span class="text-[var(--color-accent)]">✦</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHILD 1: Origami Folded Bio Note Card -->
+        <div class="relative w-full max-lg:!rotate-0 lg:col-start-2 lg:row-start-2" style="--note-rot:1.2deg;--sm-rot:1.2deg"><div aria-hidden="true" class="pointer-events-none invisible p-3.5 sm:p-4.5 select-none"><ul class="space-y-2.5 text-xs leading-relaxed text-[var(--color-ink-muted)] sm:text-sm"><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Currently an </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">ECE undergrad</span><span> at </span><a class="marker-link" href="https://www.nits.ac.in/" rel="noopener noreferrer" target="_blank">NIT Silchar</a><span> (Class of 2029), epoching between hardware &amp; software.</span><svg class="lucide ml-1.5 inline-block align-text-bottom text-[var(--color-accent)] hover:rotate-12 transition-transform cursor-pointer" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">Executive Member</span><span> at </span><a class="marker-link" href="https://mlcnits.in/" rel="noopener noreferrer" target="_blank">ML Club NITS</a><span> &amp; Junior Cloud Specialist at GDG on Campus NITS.</span><svg class="lucide ml-1.5 inline-block align-text-bottom text-[var(--color-accent)] hover:rotate-12 transition-transform cursor-pointer" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Learning, building, and shipping at the edge of </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">multimodal ML</span><span> and </span><a class="marker-link" href="https://github.com/aspartic-gthb" rel="noopener noreferrer" target="_blank">autonomous agents</a><span>.</span></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Full-Stack Developer crafting </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">React Native, Next.js &amp; Python</span><span> systems with high-velocity builds.</span></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Completely </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">AI-native</span><span>, agents in every loop, obsessed with interaction design &amp; clean craft.</span><svg class="lucide ml-1.5 inline-block align-text-bottom text-[var(--color-accent)] hover:scale-125 transition-transform cursor-pointer" fill="currentColor" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></span></li></ul></div><div class="absolute inset-0"><div class="flex h-full w-full items-center justify-center absolute inset-0 pointer-events-none" style="animation:sm-ball-sequence 120ms linear forwards"><div aria-label="Crumpled yellow sticky note" class="group relative flex items-center justify-center p-5 outline-none select-none cursor-default"><div class="absolute bottom-2 h-6 w-28 rounded-full bg-[var(--color-shadow)] opacity-70 blur-[4px]"></div><div class="absolute bottom-3 h-3 w-20 rounded-full bg-[var(--color-ink)] opacity-25 blur-[2px]"></div><svg aria-hidden="true" class="relative h-24 w-28 drop-shadow-[2px_3px_0_var(--color-shadow)] sm:h-28 sm:w-32" viewbox="0 0 160 140"><defs><lineargradient id="facet-bright" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="oklch(98% 0.03 95)"></stop><stop offset="50%" stop-color="oklch(96% 0.05 95)"></stop><stop offset="100%" stop-color="oklch(94% 0.08 95)"></stop></lineargradient><lineargradient id="facet-mid" x1="20%" x2="80%" y1="0%" y2="100%"><stop offset="0%" stop-color="oklch(94% 0.08 95)"></stop><stop offset="60%" stop-color="oklch(93% 0.08 95)"></stop><stop offset="100%" stop-color="oklch(91% 0.09 95)"></stop></lineargradient><lineargradient id="facet-shadow" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="oklch(92% 0.08 95)"></stop><stop offset="70%" stop-color="oklch(89% 0.09 95)"></stop><stop offset="100%" stop-color="oklch(86% 0.10 95)"></stop></lineargradient></defs><g><polygon fill="oklch(88% 0.10 95)" points="45,30 80,15 120,35 140,70 120,110 80,125 40,115 18,80 25,45" stroke="oklch(82% 0.09 95)" stroke-width="0.8"></polygon><polygon fill="url(#facet-bright)" points="25,45 45,30 40,55 18,52" stroke="oklch(92% 0.07 95)" stroke-width="0.7"></polygon><polygon fill="url(#facet-bright)" points="45,30 80,15 95,32 60,42" stroke="oklch(93% 0.07 95)" stroke-width="0.7"></polygon><polygon fill="oklch(95% 0.06 95)" points="80,15 120,35 105,52 95,32" stroke="oklch(92% 0.07 95)" stroke-width="0.7"></polygon><polygon fill="url(#facet-mid)" points="120,35 145,55 132,75 105,52" stroke="oklch(89% 0.08 95)" stroke-width="0.7"></polygon><polygon fill="url(#facet-shadow)" points="145,55 140,88 122,98 132,75" stroke="oklch(86% 0.09 95)" stroke-width="0.7"></polygon><polygon fill="oklch(89% 0.09 95)" points="140,88 120,118 95,108 122,98" stroke="oklch(83% 0.09 95)" stroke-width="0.8"></polygon><polygon fill="url(#facet-shadow)" points="120,118 78,130 65,112 95,108" stroke="oklch(83% 0.09 95)" stroke-width="0.8"></polygon><polygon fill="oklch(91% 0.09 95)" points="78,130 38,120 48,98 65,112" stroke="oklch(85% 0.09 95)" stroke-width="0.7"></polygon><polygon fill="url(#facet-shadow)" points="38,120 15,92 30,78 48,98" stroke="oklch(83% 0.09 95)" stroke-width="0.8"></polygon><polygon fill="oklch(94% 0.08 95)" points="15,92 12,62 38,65 30,78" stroke="oklch(89% 0.08 95)" stroke-width="0.7"></polygon><polygon fill="url(#facet-bright)" points="12,62 25,45 40,55 38,65" stroke="oklch(92% 0.07 95)" stroke-width="0.7"></polygon><polygon fill="url(#facet-bright)" points="40,55 60,42 75,68 48,78" stroke="oklch(92% 0.07 95)" stroke-width="0.7"></polygon><polygon fill="oklch(96% 0.05 95)" points="60,42 95,32 105,52 75,68" stroke="#ffffff" stroke-width="0.8"></polygon><polygon fill="oklch(91% 0.09 95)" points="105,52 132,75 110,88 75,68" stroke="oklch(86% 0.09 95)" stroke-width="0.7"></polygon><polygon fill="url(#facet-mid)" points="75,68 110,88 95,108 65,112 55,90" stroke="oklch(88% 0.09 95)" stroke-width="0.7"></polygon><polygon fill="oklch(94% 0.08 95)" points="48,78 75,68 55,90 30,78" stroke="oklch(89% 0.08 95)" stroke-width="0.7"></polygon><polygon fill="oklch(96% 0.05 95)" points="40,55 48,78 38,65" stroke="oklch(92% 0.07 95)" stroke-width="0.6"></polygon><polygon fill="oklch(89% 0.09 95)" points="55,90 65,112 48,98" stroke="oklch(84% 0.09 95)" stroke-width="0.7"></polygon><polygon fill="oklch(91% 0.09 95)" points="110,88 122,98 95,108" stroke="oklch(84% 0.09 95)" stroke-width="0.7"></polygon><path d="M60 42 L75 68 L110 88 L122 98" fill="none" stroke="oklch(80% 0.09 95)" stroke-linecap="round" stroke-opacity="0.4" stroke-width="1.2"></path><path d="M40 55 L75 68 L55 90 L65 112" fill="none" stroke="oklch(80% 0.09 95)" stroke-linecap="round" stroke-opacity="0.35" stroke-width="1.1"></path><path d="M95 32 L105 52 L132 75 L110 88" fill="none" stroke="oklch(80% 0.09 95)" stroke-linecap="round" stroke-opacity="0.35" stroke-width="1.1"></path><path d="M38 65 L48 78 L30 78 L15 92" fill="none" stroke="oklch(80% 0.09 95)" stroke-linecap="round" stroke-opacity="0.3" stroke-width="1.0"></path><path d="M78 130 L65 112 L95 108 L120 118" fill="none" stroke="oklch(80% 0.09 95)" stroke-linecap="round" stroke-opacity="0.35" stroke-width="1.1"></path><path d="M45 30 L60 42 L95 32 L120 35" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.8" stroke-width="1.1"></path><path d="M25 45 L40 55 L60 42" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.7" stroke-width="1.0"></path><path d="M60 42 L75 68 L95 108" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.65" stroke-width="1.0"></path><path d="M105 52 L132 75 L145 55" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.6" stroke-width="0.9"></path><path d="M48 78 L55 90 L48 98" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.55" stroke-width="0.9"></path></g></svg></div></div><div class="absolute inset-0 hover-sm-shake"><div class="relative h-full w-full rounded-none p-3.5 sm:p-4.5 bg-[oklch(94%_0.08_95)] shadow-[3px_4px_0_var(--color-shadow)] transition-none animate-sm-note-unfold" style="animation-delay:120ms;animation-fill-mode:both"><div class="relative z-10" style="animation:sm-fade-in-delayed 300ms ease 400ms both"><ul class="space-y-2.5 text-xs leading-relaxed text-[var(--color-ink-muted)] sm:text-sm"><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Currently an </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">ECE undergrad</span><span> at </span><a class="marker-link" href="https://www.nits.ac.in/" rel="noopener noreferrer" target="_blank">NIT Silchar</a><span> (Class of 2029), epoching between hardware &amp; software.</span><svg class="lucide ml-1.5 inline-block align-text-bottom text-[var(--color-accent)] hover:rotate-12 transition-transform cursor-pointer" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">Executive Member</span><span> at </span><a class="marker-link" href="https://mlcnits.in/" rel="noopener noreferrer" target="_blank">ML Club NITS</a><span> &amp; Junior Cloud Specialist at GDG on Campus NITS.</span><svg class="lucide ml-1.5 inline-block align-text-bottom text-[var(--color-accent)] hover:rotate-12 transition-transform cursor-pointer" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Learning, building, and shipping at the edge of </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">multimodal ML</span><span> and </span><a class="marker-link" href="https://github.com/aspartic-gthb" rel="noopener noreferrer" target="_blank">autonomous agents</a><span>.</span></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Full-Stack Developer crafting </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">React Native, Next.js &amp; Python</span><span> systems with high-velocity builds.</span></span></li><li class="flex gap-2 animate-sm-bullet"><span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span><span class="text-xs sm:text-sm text-[var(--color-ink-muted)] leading-relaxed"><span>Completely </span><span class="font-hand text-sm sm:text-base text-[var(--color-accent)] font-bold">AI-native</span><span>, agents in every loop, obsessed with interaction design &amp; clean craft.</span><svg class="lucide ml-1.5 inline-block align-text-bottom text-[var(--color-accent)] hover:scale-125 transition-transform cursor-pointer" fill="currentColor" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg></span></li></ul></div></div></div></div></div>
+
+        <!-- CHILD 2: GitHub Activity Heatmap Card -->
+        <div class="relative w-full lg:col-start-2 lg:row-start-3 lg:w-fit lg:max-w-full">
+          <div class="relative mt-2 sm:mt-3 w-full max-lg:!rotate-0 [&>div]:p-3 hover-sm-shake" style="transform:rotate(-0.4deg);--card-rot:-0.4deg;--sm-rot:-0.4deg">
+            
+            <!-- Washi Tape Strips on top edges of card -->
+            <div aria-hidden="true" class="pointer-events-none absolute h-5 w-16 bg-[#c3ac92d9] opacity-85 shadow-[0_1px_2px_rgba(0,0,0,0.12)] -top-2.5 left-4 z-20" style="transform:rotate(-6deg)"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute h-5 w-16 bg-[#c3ac92d9] opacity-85 shadow-[0_1px_2px_rgba(0,0,0,0.12)] -top-2.5 right-4 z-20" style="transform:rotate(8deg)"></div>
+
+            <!-- Heatmap Card -->
+            <div class="rounded-xl border-4 border-white bg-[var(--color-paper)] p-3 sm:p-4 shadow-[4px_6px_0_var(--color-shadow)]">
+              <div aria-label="GitHub contributions for aspartic-gthb" class="max-w-full lg:w-fit w-full min-w-0">
+                
+                <!-- Card Header -->
+                <div class="mb-2 flex items-baseline justify-between gap-3">
+                  <p class="text-xs font-semibold text-[var(--color-ink)] flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-[var(--color-accent)]" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                    GitHub activity
+                  </p>
+                  <a class="text-xs font-mono text-[var(--color-ink-subtle)] hover:text-[var(--color-accent)] focus-visible:outline-none transition-colors" href="https://github.com/aspartic-gthb" target="_blank" rel="noopener noreferrer">
+                    @aspartic-gthb ↗
+                  </a>
+                </div>
+
+                <!-- Calendar Matrix Viewport -->
+                <div class="overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                  <div class="min-w-[540px]">
+                    <!-- Month Labels -->
+                    <div class="flex justify-between text-[10px] font-mono text-[var(--color-ink-subtle)] mb-1 px-4">
+                      <span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+                    </div>
+
+                    <!-- Day Axis + Heatmap Cells -->
+                    <div class="flex items-center gap-1.5">
+                      <div class="flex flex-col justify-between text-[9px] font-mono text-[var(--color-ink-subtle)] h-20 py-0.5 select-none">
+                        <span>Mon</span><span>Wed</span><span>Fri</span>
+                      </div>
+                      <div class="grid grid-flow-col grid-rows-7 gap-[3px] flex-1" id="heatCells">
+                        <!-- Populated by script.js -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Legend & Contribution Counter -->
+                <div class="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] text-[var(--color-ink-subtle)] font-mono">
+                  <span class="font-medium text-[var(--color-ink-muted)]" id="heatTotal">Contributions in the last year</span>
+                  <div class="ml-auto flex items-center gap-1.5">
+                    <span>Less</span>
+                    <div class="w-[11px] h-[11px] rounded-[2px] bg-[var(--color-gh-0)]"></div>
+                    <div class="w-[11px] h-[11px] rounded-[2px] bg-[var(--color-gh-1)]"></div>
+                    <div class="w-[11px] h-[11px] rounded-[2px] bg-[var(--color-gh-2)]"></div>
+                    <div class="w-[11px] h-[11px] rounded-[2px] bg-[var(--color-gh-3)]"></div>
+                    <div class="w-[11px] h-[11px] rounded-[2px] bg-[var(--color-gh-4)]"></div>
+                    <span>More</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+      <!-- CLOTHESLINE SECTION: "What I've been upto lately" -->
+      <section class="w-full max-w-container-max mx-auto px-gutter mb-space-3xl relative" id="lately">
+        <div class="flex items-center justify-between mb-space-lg">
+          <div class="flex items-center gap-space-xs">
+            <div class="w-8 h-1 bg-terracotta-accent rounded-full"></div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+              What I've been <span class="text-terracotta-accent italic">upto lately</span>
+            </h2>
+          </div>
+          
+          <!-- Cat Doodle Icon -->
+          <div class="hidden sm:flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+            <svg class="w-12 h-8 text-on-surface-variant" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 64 36">
+              <path d="M12 28C8 28 4 25 4 20C4 14 9 10 16 10C18 6 22 2 26 5C30 2 34 6 36 10C42 10 46 14 46 20C46 25 42 28 36 28"></path>
+              <path d="M46 22C52 24 58 20 60 14"></path>
+              <circle cx="20" cy="16" fill="currentColor" r="1.5"></circle>
+              <circle cx="30" cy="16" fill="currentColor" r="1.5"></circle>
+              <path d="M23 20C24 21 26 21 27 20"></path>
             </svg>
-          </button>
-          <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
-          </button>
+            <span class="font-code-base text-[10px] text-on-surface-variant">purr.sh</span>
+          </div>
+        </div>
+
+        <!-- The Clothesline Wire -->
+        <div class="relative w-full">
+          <div class="absolute top-2 left-0 right-0 h-[2px] bg-slate-line/80 z-0"></div>
+          
+          <!-- Polaroid Cards Grid (Hung with clothesline pins) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-space-md pt-5 relative z-10">
+            
+            <!-- Card 1: ISRO IROC-U 2026 -->
+            <div class="group flex flex-col items-center transform -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+              <div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5 border border-[#8B5A2B]/40">
+                <span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+              </div>
+              <div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px] border border-[#e8dfbe]">
+                <div>
+                  <div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+                    <span class="material-symbols-outlined text-terracotta-accent text-[36px]">rocket_launch</span>
+                    <span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">NITS-Yantrarnav</span>
+                  </div>
+                  <div class="px-0.5">
+                    <span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Space Tech</span>
+                    <h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">ISRO IROC-U 2026</h3>
+                    <p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                      Probationary Team Member in Electronics Domain for NITS-Yantrarnav.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 pt-2 px-0.5 mt-auto text-neutral-600 font-code-base text-[10px]">
+                  <span class="material-symbols-outlined text-[14px] text-terracotta-accent">satellite_alt</span>
+                  <span>Telemetry &amp; Avionics</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: GSSoC 2026 -->
+            <div class="group flex flex-col items-center transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+              <div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5 border border-[#8B5A2B]/40">
+                <span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+              </div>
+              <div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px] border border-[#e8dfbe]">
+                <div>
+                  <div class="w-full aspect-[4/3] rounded bg-[#CB3837]/15 overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+                    <span class="material-symbols-outlined text-secondary text-[36px]">hub</span>
+                    <span class="font-code-base text-[10px] text-neutral-800 font-bold mt-1">GSSoC 2026</span>
+                  </div>
+                  <div class="px-0.5">
+                    <span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Open Source</span>
+                    <h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">GSSoC 2026</h3>
+                    <p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                      Open source contributor building across developer tools and web platforms.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-2 px-0.5 mt-auto">
+                  <a class="text-neutral-600 hover:text-terracotta-accent" href="https://github.com/aspartic-gthb" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[15px]">terminal</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Obstacle Avoiding Robot -->
+            <div class="group flex flex-col items-center transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+              <div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5 border border-[#8B5A2B]/40">
+                <span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+              </div>
+              <div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px] border border-[#e8dfbe]">
+                <div>
+                  <div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+                    <span class="material-symbols-outlined text-code-green text-[36px]">precision_manufacturing</span>
+                    <span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">Arduino · C++</span>
+                  </div>
+                  <div class="px-0.5">
+                    <span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Robotics</span>
+                    <h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">Obstacle Avoiding Robot</h3>
+                    <p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                      Autonomous Arduino robot car with ultrasonic sensor navigation in modular C++.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-2 px-0.5 mt-auto">
+                  <a class="text-neutral-600 hover:text-terracotta-accent" href="https://github.com/aspartic-gthb/obstacle-avoiding-robot" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[15px]">terminal</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Community -->
+            <div class="group flex flex-col items-center transform rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+              <div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5 border border-[#8B5A2B]/40">
+                <span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+              </div>
+              <div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px] border border-[#e8dfbe]">
+                <div>
+                  <div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+                    <span class="material-symbols-outlined text-amber-highlight text-[36px]">groups</span>
+                    <span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">ML Club &amp; GDG</span>
+                  </div>
+                  <div class="px-0.5">
+                    <span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Community</span>
+                    <h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">GDG &amp; ML Club NITS</h3>
+                    <p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                      Driving web development &amp; cloud operations across campus developer communities.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 pt-2 px-0.5 mt-auto text-neutral-600 font-code-base text-[10px]">
+                  <span class="material-symbols-outlined text-[14px] text-terracotta-accent">code</span>
+                  <span>NIT Silchar</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: Fun / Vibe -->
+            <div class="group flex flex-col items-center transform -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+              <div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5 border border-[#8B5A2B]/40">
+                <span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+              </div>
+              <div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px] border border-[#e8dfbe]">
+                <div>
+                  <div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+                    <span class="material-symbols-outlined text-terracotta-accent text-[36px]">pets</span>
+                    <span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">purr · epoch</span>
+                  </div>
+                  <div class="px-0.5">
+                    <span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Vibe</span>
+                    <h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">Meow! z z z</h3>
+                    <p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                      Caffeine to code pipeline, cat petter &amp; late-night epoching between layers.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 pt-2 px-0.5 mt-auto text-neutral-600 font-code-base text-[10px]">
+                  <span class="material-symbols-outlined text-[14px] text-terracotta-accent">local_cafe</span>
+                  <span>caffeine level: max</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE & EDUCATION NOTEBOOK SHEET SECTION -->
+      <section class="w-full max-w-container-max mx-auto px-gutter mb-space-3xl relative" id="experience">
+        <!-- Paper Sheet Card styled like off-white tactile parchment -->
+        <div class="relative bg-paper-cream text-charcoal-ink p-space-lg sm:p-space-2xl rounded-lg shadow-[0_16px_40px_-8px_rgba(0,0,0,0.7)] border border-[#e8dfbe]">
+          
+          <!-- Translucent Washi Tapes at Corners -->
+          <div class="absolute -top-3.5 left-8 w-24 h-6 bg-tape-cream rotate-[-3deg] backdrop-blur-sm pointer-events-none washi-tape-2"></div>
+          <div class="absolute -top-3.5 right-8 w-24 h-6 bg-tape-cream rotate-[4deg] backdrop-blur-sm pointer-events-none washi-tape-3"></div>
+
+          <!-- Notebook Sheet Header -->
+          <div class="flex flex-wrap items-center justify-between border-b-2 border-neutral-300 pb-space-sm mb-space-lg">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-terracotta-accent"></span>
+              <h2 class="font-headline-lg text-headline-lg tracking-tight text-neutral-900">
+                Experience <span class="text-terracotta-accent italic">&amp; education</span>
+              </h2>
+            </div>
+            <span class="font-code-base text-badge-label text-neutral-500 uppercase tracking-wider">
+              DOCUMENT // EXP_REV_05
+            </span>
+          </div>
+
+          <!-- Experience Timeline Entries -->
+          <div class="space-y-space-lg">
+            
+            <!-- Entry 1: ML Club NIT Silchar -->
+            <div class="relative pl-6 border-l-2 border-neutral-300 group">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-terracotta-accent"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline-md text-headline-md font-bold text-neutral-900">ML Club NIT Silchar</span>
+                  <span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Web Dev Lead</span>
+                </div>
+                <span class="font-code-base text-body-sm text-terracotta-accent font-semibold">Silchar, India • Present</span>
+              </div>
+              <p class="font-body-md text-neutral-700 font-medium mt-1">Executive Member · Web Development</p>
+              <div class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+                Developing web applications, community platforms, and MLC-exclusive tools. Leading the development of member-facing merchandise and event systems.
+              </div>
+            </div>
+
+            <!-- Entry 2: GDG on Campus -->
+            <div class="relative pl-6 border-l-2 border-neutral-300 group">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neutral-400 group-hover:bg-terracotta-accent transition-colors"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline-md text-headline-md font-bold text-neutral-900">Google Developers Group (GDG) on Campus</span>
+                  <span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Cloud Team</span>
+                </div>
+                <span class="font-code-base text-body-sm text-neutral-600">NIT Silchar • Present</span>
+              </div>
+              <p class="font-body-md text-neutral-700 font-medium mt-1">Junior Cloud Specialist</p>
+              <p class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+                Cloud architecture exploration, infrastructure workshops, hands-on developer labs, and campus tech evangelism across the student developer ecosystem.
+              </p>
+            </div>
+
+            <!-- Entry 3: ISRO IROC-U 2026 Challenge -->
+            <div class="relative pl-6 border-l-2 border-neutral-300 group">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neutral-400 group-hover:bg-terracotta-accent transition-colors"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline-md text-headline-md font-bold text-neutral-900">ISRO IROC-U 2026 Challenge</span>
+                  <span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Electronics Domain</span>
+                </div>
+                <span class="font-code-base text-body-sm text-neutral-600">NITS-Yantrarnav • 2026</span>
+              </div>
+              <p class="font-body-md text-neutral-700 font-medium mt-1">Probationary Team Member · Electronics Domain</p>
+              <p class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+                Embedded systems, sensor interfacing, and electronics telemetry for collegiate robotics competition challenges organized under ISRO guidelines.
+              </p>
+            </div>
+
+            <!-- Entry 4: India Space Academy -->
+            <div class="relative pl-6 border-l-2 border-neutral-300 group">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neutral-400 group-hover:bg-terracotta-accent transition-colors"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline-md text-headline-md font-bold text-neutral-900">India Space Academy</span>
+                  <span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Avionics</span>
+                </div>
+                <span class="font-code-base text-body-sm text-neutral-600">India • 2026</span>
+              </div>
+              <p class="font-body-md text-neutral-700 font-medium mt-1">Advanced Drone Technology Trainee</p>
+              <p class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+                Practical flight telemetry, drone components, flight controller tuning, sensor calibration, and autonomous navigation protocols.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Education Subsection -->
+          <div class="mt-space-xl pt-space-lg border-t-2 border-neutral-300">
+            <h3 class="font-headline-md text-headline-md text-neutral-900 tracking-tight flex items-center gap-2 mb-space-sm">
+              <span class="material-symbols-outlined text-terracotta-accent text-[20px]">school</span>
+              Education
+            </h3>
+            <div class="space-y-space-xs">
+              <div class="p-space-sm rounded bg-paper-cream-muted/40 border border-neutral-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-body-lg font-bold text-neutral-900">National Institute of Technology Silchar (NIT Silchar)</h4>
+                  <p class="font-body-sm text-neutral-700">B.Tech in Electronics &amp; Communication Engineering · CGPA: 7.08/10.0</p>
+                </div>
+                <div class="text-left sm:text-right font-code-base text-badge-label text-terracotta-accent font-semibold">
+                  <span>Silchar, India</span><br />
+                  <span class="text-neutral-500 font-normal">2025 — 2029</span>
+                </div>
+              </div>
+              <div class="p-space-sm rounded bg-paper-cream-muted/40 border border-neutral-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-body-lg font-bold text-neutral-900">Purna Vikash Central School</h4>
+                  <p class="font-body-sm text-neutral-700">Higher Secondary Education · 84%</p>
+                </div>
+                <div class="text-left sm:text-right font-code-base text-badge-label text-terracotta-accent font-semibold">
+                  <span>India</span><br />
+                  <span class="text-neutral-500 font-normal">2023 — 2025</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PROJECTS PINNED UP SHOWCASE (Corkboard Tilted Cards) -->
+      <section class="w-full max-w-container-max mx-auto px-gutter mb-space-4xl relative" id="projects">
+        <div class="flex items-center justify-between mb-space-xl">
+          <div class="flex items-center gap-space-xs">
+            <div class="w-8 h-1 bg-terracotta-accent rounded-full"></div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+              Projects <span class="text-terracotta-accent italic">pinned up</span>
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-code-base text-badge-label text-on-surface-variant flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-code-green"></span>
+              <span>06 / 06 active pins</span>
+            </span>
+            <a href="projects.html" class="font-code-base text-badge-label text-terracotta-accent hover:underline ml-2">View All &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Tilted Pinned Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+          
+          <!-- Project 1: FIFA Pulse -->
+          <div class="relative group transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-secondary text-[42px]">sports_soccer</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Live Telemetry &amp; SSE</span>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-terracotta-accent text-paper-cream font-code-base text-[9px] font-bold">
+                    World Cup 2026
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Node.js</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Express</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">SSE</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Render</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">FIFA Pulse</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  Anonymous match-prediction voting platform &amp; live operations telemetry dashboard for the FIFA World Cup 2026 knockouts, featuring single-service architecture and real-time SSE metrics.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-terracotta-accent font-semibold">Live Voting Engine</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/FIFA_Pulse" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://fifa-pulse.onrender.com/" rel="noopener" target="_blank" title="Live demo">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: MLC_merch -->
+          <div class="relative group transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-terracotta-accent text-[42px]">storefront</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Swiss Minimal E-Commerce</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">SvelteKit</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">PostgreSQL</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Drizzle</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Upstash</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">MLC_merch</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  A SvelteKit exclusive merchandise store for ML Club NIT Silchar with Swiss developer aesthetic, end-to-end checkout, UPI payments via QR code, and Redis OTP verification.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Full Stack Store</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/MLC_Merch" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://mlc-merch.vercel.app/" rel="noopener" target="_blank" title="Live demo">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: FindInCampus -->
+          <div class="relative group transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-amber-highlight text-[42px]">search_insights</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Gemini AI Vision &amp; MERN</span>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-highlight text-charcoal-ink font-code-base text-[9px] font-bold">
+                    In Progress
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">MERN</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Gemini AI</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">React</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">FindInCampus</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  AI-driven MERN stack campus lost and found platform. Integrates Gemini AI for image-based semantic item matching and live campus tracking.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Campus AI Tool</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/FindInCampus" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://find-in-campus.vercel.app/" rel="noopener" target="_blank" title="Live demo">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Vyapar Setu -->
+          <div class="relative group transform rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-code-green text-[42px]">send</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Hinglish Telegram Bot</span>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-highlight text-charcoal-ink font-code-base text-[9px] font-bold">
+                    In Progress
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Python</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">FastAPI</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Telegram API</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Vyapar Setu</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  AI-Powered Business Assistant for India's SMBs and Kirana stores via a Hinglish-capable Telegram Bot and real-time web dashboard.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">SMB Assistant</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/vyapar-setu" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://vyapar-setu.onrender.com/dashboard" rel="noopener" target="_blank" title="Live dashboard">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Resourcely -->
+          <div class="relative group transform -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-secondary text-[42px]">phone_iphone</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Cross-Platform Mobile</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">React Native</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Expo</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Firebase</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Resourcely</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  Cross-platform mobile app featuring cloud-synced user profiles and secure Firebase Authentication, migrated from native Android Kotlin/SQLite.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Mobile App</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/Resourcely_Android_App" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: Obstacle Avoiding Robot -->
+          <div class="relative group transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-terracotta-accent text-[42px]">smart_toy</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Autonomous Firmware</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Arduino</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">C++</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Sensors</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Obstacle Avoiding Robot</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  Autonomous robot car that detects and navigates around obstacles in real-time with ultrasonic sensors and modular low-level C++ firmware.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Embedded Systems</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/obstacle-avoiding-robot" rel="noopener" target="_blank" title="GitHub">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BOTTOM WIREFRAME MOUNTAIN LANDSCAPE & RETRO FOOTER ACCENT -->
+      <section class="w-full max-w-container-max mx-auto px-gutter mb-space-2xl text-center flex flex-col items-center">
+        <div class="w-full relative opacity-50 hover:opacity-95 transition-opacity duration-300 select-none">
+          <svg class="w-full h-28 sm:h-32" viewBox="0 0 860 112" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="lossBasinGradStatic" x1="580" y1="20" x2="580" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E85D36" stop-opacity="0.01" />
+                <stop offset="60%" stop-color="#E85D36" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#E85D36" stop-opacity="0.18" />
+              </linearGradient>
+              <linearGradient id="descentPathGradStatic" x1="310" y1="26" x2="580" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="60%" stop-color="#E85D36" />
+                <stop offset="100%" stop-color="#40C463" />
+              </linearGradient>
+              <marker id="vectorArrowStatic" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                <path d="M 0 1 L 5 3 L 0 5 z" fill="#E85D36" />
+              </marker>
+            </defs>
+            <line x1="20" y1="25" x2="840" y2="25" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 4" />
+            <line x1="20" y1="60" x2="840" y2="60" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 4" />
+            <line x1="20" y1="95" x2="840" y2="95" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 4" />
+            <line x1="160" y1="15" x2="160" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="320" y1="15" x2="320" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="480" y1="15" x2="480" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="640" y1="15" x2="640" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="800" y1="15" x2="800" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <ellipse cx="580" cy="100" rx="160" ry="42" stroke="currentColor" stroke-opacity="0.07" stroke-dasharray="3 3" />
+            <ellipse cx="580" cy="100" rx="100" ry="26" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="3 3" />
+            <ellipse cx="580" cy="100" rx="46" ry="12" stroke="currentColor" stroke-opacity="0.14" />
+            <path d="M 240,48 C 300,32 340,24 400,28 C 460,32 500,68 540,92 C 560,102 600,102 620,92 C 660,72 720,54 800,68 L 800,108 L 240,108 Z" fill="url(#lossBasinGradStatic)" />
+            <path d="M 0,60 C 80,48 140,70 220,52 C 280,36 320,24 380,26 C 440,28 480,58 530,90 C 555,102 605,102 630,90 C 680,64 740,56 860,70" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
+            <path d="M 120,64 L 160,55 L 200,66 L 250,45 L 300,38 L 335,26 L 375,42 L 415,30 L 450,56 L 485,46 L 515,78 L 545,68 L 565,96 L 595,92 L 580,100" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="3 3" stroke-width="1.2" />
+            <path d="M 330,26 L 395,31 L 455,48 L 510,72 L 550,91 L 580,100" stroke="url(#descentPathGradStatic)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="330" y1="26" x2="385" y2="30" stroke="#f59e0b" stroke-width="1.2" marker-end="url(#vectorArrowStatic)" />
+            <line x1="395" y1="31" x2="445" y2="45" stroke="#E85D36" stroke-width="1.2" marker-end="url(#vectorArrowStatic)" />
+            <line x1="455" y1="48" x2="502" y2="68" stroke="#E85D36" stroke-width="1.2" marker-end="url(#vectorArrowStatic)" />
+            <line x1="510" y1="72" x2="544" y2="88" stroke="#E85D36" stroke-width="1.2" marker-end="url(#vectorArrowStatic)" />
+            <circle cx="330" cy="26" r="3" fill="#f59e0b" />
+            <circle cx="395" cy="31" r="2.5" fill="#E85D36" />
+            <circle cx="455" cy="48" r="2.5" fill="#E85D36" />
+            <circle cx="510" cy="72" r="2.5" fill="#E85D36" />
+            <circle cx="550" cy="91" r="2" fill="#E85D36" />
+            <circle cx="580" cy="100" r="9" stroke="#40C463" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 2" />
+            <circle cx="580" cy="100" r="4.5" fill="#40C463" />
+            <circle cx="580" cy="100" r="2" fill="#18181B" />
+            <line x1="580" y1="100" x2="580" y2="80" stroke="#40C463" stroke-width="1.2" />
+            <polygon points="580,80 596,84.5 580,89" fill="#40C463" />
+            <text x="18" y="24" font-family="monospace" font-size="9" fill="#9ca3af" font-weight="600" letter-spacing="1">LOSS ℒ(θ)</text>
+            <text x="312" y="16" font-family="monospace" font-size="8.5" fill="#f59e0b" font-weight="600">θ₀ [init]</text>
+            <text x="440" y="38" font-family="monospace" font-size="8" fill="#E85D36" font-weight="600">−η∇ℒ(θ)</text>
+            <text x="602" y="86" font-family="monospace" font-size="9" fill="#40C463" font-weight="bold">min ℒ(θ*) · ∇ℒ=0</text>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center gap-2 mt-space-md">
+          <p class="font-hand-drawn-accent italic text-on-surface-variant text-body-md">
+            "Simplicity is prerequisite for reliability." — Edsger W. Dijkstra
+          </p>
+          <div class="flex items-center gap-space-sm mt-1">
+            <span class="w-2 h-2 rounded-full bg-amber-highlight"></span>
+            <span class="font-code-base text-badge-label text-on-surface-variant">
+              crafted with carbon, paper, and code • 2026 Anirudh Sahu (aspartic)
+            </span>
+          </div>
+          <!-- Keyboard Navigation Shortcut Badges -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-2 font-code-base text-[10px] text-on-surface-variant opacity-75">
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">H: Home</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">P: Projects</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">R: Research</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">B: Blogs</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">E: Experience</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">T: Top</span>
+            <span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">Ctrl+K: Search</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="relative z-10 w-full mt-space-4xl overflow-hidden bg-surface-container-lowest border-t border-slate-line/40">
+    <div class="w-full max-w-container-max mx-auto px-gutter pt-space-3xl pb-space-2xl flex flex-col items-center justify-center text-center">
+      <div class="w-full flex flex-col sm:flex-row items-center justify-between pb-space-lg mb-space-lg gap-4">
+        <div class="flex items-center gap-space-sm font-code-base text-code-base text-on-surface-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-highlight"></span>
+          <span>system.lat: 24.7577 // lon: 92.7923 [Silchar, IN]</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-space-md font-code-base text-badge-label">
+          <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://github.com/aspartic-gthb" rel="noopener" target="_blank">
+            <span class="material-symbols-outlined text-[14px]">terminal</span> GitHub
+          </a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://x.com/Aspartic2314" rel="noopener" target="_blank">
+            <span class="material-symbols-outlined text-[14px]">alternate_email</span> X/Twitter
+          </a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="mailto:aspartic.connect@gmail.com">
+            <span class="material-symbols-outlined text-[14px]">mail</span> Email
+          </a>
         </div>
       </div>
-    </header>
-
-    <div class="shell">
-      <div aria-hidden class="side-rail left"></div>
-      <div aria-hidden class="side-rail right"></div>
-      <main class="frame">
-        <div class="cover-photo">
-          <img src="assets/cover.gif" alt="Cover Photo" />
-        </div>
-
-        <!-- Hero Section -->
-        <div class="profile">
-          <img class="avatar" src="assets/pp.jpg" alt="Avatar" width="128" height="128" />
-          <div>
-            <div class="profile-meta">
-              <span style="display:inline-flex; align-items:center; gap:6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <span id="viewCount">--</span>
-              </span>
-            </div>
-            <h1>
-              Anirudh Sahu
-              <svg class="verified-badge" viewBox="0 0 24 24">
-                <path
-                  d="M12 1l2.6 2.3 3.4-.4.4 3.4L21 9l-2.6 2.7.4 3.4-3.4-.4L12 17l-2.6-2.3-3.4.4-.4-3.4L3 9l2.6-2.7-.4-3.4 3.4.4L12 1z"
-                  fill="currentColor" />
-              </svg>
-            </h1>
-            <p class="profile-tagline">ECE student · ML &amp; dev</p>
-            <p class="profile-status">
-              <span class="dot"></span>
-              Trying to turn caffeine into code · Learning, building, repeating
-            </p>
-          </div>
-        </div>
-
-        <div class="divider"></div>
-
-        <!-- About Section -->
-        <section class="block">
-          <h2 class="section-title">About <span class="rule"></span></h2>
-          <ul class="about-list">
-            <li><span class="bullet"></span><span>ECE undergrad epoching between software and hardware.</span></li>
-            <li><span class="bullet"></span><span>Learning, building, and shipping at the edge of ML and dev.</span>
-            </li>
-          </ul>
-
-          <a href="#" class="spotify is-playing">
-            <div class="spotify-record-wrapper">
-              <!-- Cardboard Album Jacket/Sleeve -->
-              <div class="album-jacket">
-                <img src="assets/album.jpg" alt="Album art" class="jacket-art" width="56" height="56" />
-              </div>
-              <!-- Slide Wrapper for the Disk -->
-              <div class="vinyl-slide-wrapper">
-                <!-- Rotating Vinyl Disk -->
-                <div class="vinyl-disk">
-                  <div class="vinyl-grooves"></div>
-                  <img src="assets/album.jpg" alt="Album art" class="vinyl-art" width="56" height="56" />
-                  <div class="vinyl-gloss"></div>
-                </div>
-              </div>
-              <!-- Pivoting Needle/Tonearm -->
-              <div class="record-needle">
-                <svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <circle cx="19" cy="5" r="2.5" fill="currentColor" stroke="none" />
-                  <path d="M19 5 L11 16 L11 25" />
-                  <path d="M9 25 L13 25 L11 29 Z" fill="currentColor" stroke="none" />
-                </svg>
-              </div>
-            </div>
-            <div class="spotify-meta">
-              <p class="label">Now spinning</p>
-              <p class="title">Midnight Drive</p>
-              <p class="sub">The Placeholders · Side B</p>
-            </div>
-            <div class="spotify-bars" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path
-                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.7.7 0 0 1-.96.23c-2.62-1.6-5.92-1.96-9.81-1.07a.7.7 0 1 1-.31-1.36c4.25-.97 7.9-.56 10.84 1.24.33.2.43.64.24.96zm1.23-2.74a.87.87 0 0 1-1.2.29c-3-1.84-7.58-2.38-11.13-1.3a.87.87 0 1 1-.5-1.66c4.06-1.23 9.1-.63 12.55 1.48.4.25.53.78.28 1.19zm.1-2.85c-3.6-2.14-9.55-2.34-13-1.29a1.04 1.04 0 1 1-.6-2c3.97-1.2 10.55-.96 14.7 1.5a1.04 1.04 0 1 1-1.1 1.79z" />
-            </svg>
-          </a>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Digital Footprint: Where to find me on the web -->
-        <section class="block">
-          <h2 class="section-title">Connect <span class="rule"></span></h2>
-          <div class="chips">
-            <a class="chip" href="https://github.com/aspartic-gthb" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.479C19.138 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-              </svg>
-              GitHub
-            </a>
-            <a class="chip" href="https://x.com/Aspartic2314" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              X
-            </a>
-            <a class="chip" href="mailto:anirudhsahu6001@gmail.com" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              Mail
-            </a>
-            <a class="chip" href="https://www.instagram.com/asp_artic" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-              Instagram
-            </a>
-            <a class="chip" href="https://drive.google.com/file/d/12Yxax0Bn7w4tdybvRBOWAs5fnjSoTlQh/view?usp=sharing"
-              target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-              Resume
-            </a>
-          </div>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Tech Stack -->
-        <section class="block">
-          <h2 class="section-title">Tech Stack <span class="rule"></span></h2>
-          <div class="tech-items">
-            <div class="tech-item" title="Python & FastAPI">
-              <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" class="tech-logo" />
-              <span>Python</span>
-            </div>
-            <div class="tech-item" title="Java">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"
-                class="tech-logo" />
-              <span>Java</span>
-            </div>
-            <div class="tech-item" title="Gemini & LLMs">
-              <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="AI" class="tech-logo" />
-              <span>AI/NLP</span>
-            </div>
-            <div class="tech-item" title="Databases (NoSQL & SQL)">
-              <img src="https://cdn.simpleicons.org/mongodb/47A248" alt="Databases" class="tech-logo" />
-              <span>Databases</span>
-            </div>
-            <div class="tech-item" title="Svelte & SvelteKit">
-              <img src="https://cdn.simpleicons.org/svelte/FF3E00" alt="SvelteKit" class="tech-logo" />
-              <span>SvelteKit</span>
-            </div>
-            <div class="tech-item" title="Modern CSS">
-              <img src="https://cdn.simpleicons.org/css/1572B6" alt="CSS" class="tech-logo" />
-              <span>CSS</span>
-            </div>
-            <div class="tech-item" title="Supabase & BaaS">
-              <img src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase" class="tech-logo" />
-              <span>Supabase</span>
-            </div>
-          </div>
-          <p style="color: var(--muted-foreground); font-size: 0.75rem; margin-top: 1.5rem; font-style: italic;">
-            * Actively learning and implementing these stacks by building hands-on projects.
-          </p>
-        </section>
-
-        <!-- GitHub Activity -->
-        <section class="block">
-          <h2 class="section-title">GitHub Activity <span class="rule"></span></h2>
-          <div class="heat-card">
-            <div class="heat-head">
-              <span id="heatTotal">Contributions in the last 365 days</span>
-              <span id="heatStreak" style="display:inline-flex; align-items:center; gap:4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2s4 4 4 8a4 4 0 1 1-8 0c0-2 1-4 4-8z" />
-                </svg>
-                Calculating streak...
-              </span>
-            </div>
-            <div class="heat-scroll">
-              <div class="heat-container">
-                <div class="heat-cells-row">
-                  <div class="heat-cells" id="heatCells"></div>
-                </div>
-              </div>
-            </div>
-            <div class="heat-legend">
-              <span>Less</span>
-              <span class="swatch h0"></span>
-              <span class="swatch h1"></span>
-              <span class="swatch h2"></span>
-              <span class="swatch h3"></span>
-              <span class="swatch h4"></span>
-              <span>More</span>
-            </div>
-          </div>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Experience Timeline -->
-        <section class="block">
-          <h2 class="section-title">Experience <span class="rule"></span></h2>
-          <ol class="timeline">
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <h3>GSSoC 2026</h3>
-                <p class="tl-role">Open Source Contributor </p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Type</dt>
-                    <dd>Open Source</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>Open Source</li>
-                  <li>Development</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <h3>ISRO's IROC-U 2026 Challenge</h3>
-                <p class="tl-role">Probationary Team Member (Electronics Domain)</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Team</dt>
-                    <dd>NITS-Yantrarnav</dd>
-                  </div>
-                  <div>
-                    <dt>Type</dt>
-                    <dd>Competition</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>Electronics</li>
-                  <li>Space Tech</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span></div>
-              <div class="tl-content">
-                <h3>Advanced Drone Technology Workshop</h3>
-                <p class="tl-role">Trainee</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Institution</dt>
-                    <dd>India Space Academy</dd>
-                  </div>
-                  <div>
-                    <dt>Topic</dt>
-                    <dd>Drone Components & Flight</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>Drones</li>
-                  <li>Aviation</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Areas Of Responsibilty -->
-        <section class="block">
-          <h2 class="section-title">Areas Of Responsibilty <span class="rule"></span></h2>
-          <ol class="timeline">
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3>ML Club NIT Silchar</h3>
-                  <img src="assets/ML.png" alt="ML Club Logo" class="tl-logo" />
-                </div>
-                <p class="tl-role">Executive Member</p>
-                <ul class="tl-tags">
-                  <li>Web Development</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3>Google Developers Group on Campus, NIT Silchar</h3>
-                  <img src="assets/gdgc.png" alt="GDGC Logo" class="tl-logo" />
-                </div>
-                <p class="tl-role">Junior Cloud Specialist</p>
-                <ul class="tl-tags">
-                  <li>Cloud</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Roots: My academic foundation -->
-        <section class="block">
-          <h2 class="section-title">Education <span class="rule"></span></h2>
-          <ol class="timeline">
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <h3>National Institute Of Technology Silchar</h3>
-                <p class="tl-role">B.Tech · Electronics &amp; Communication Engineering</p>
-                <p class="tl-period">2025 — 2029 · CGPA: 7.08/10.0</p>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <h3>Purna Vikash Central School</h3>
-                <p class="tl-role">11th - 12th · Higher Secondary Education</p>
-                <p class="tl-period">2023 — 2025 · Percentage: 84%</p>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span></div>
-              <div class="tl-content">
-                <h3>Sri Sundarmal Modern School</h3>
-                <p class="tl-role">Till 10th · Secondary Education</p>
-                <p class="tl-period">2011 — 2023 · Percentage: 89%</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Words to Live By: A bit of inspiration -->
-        <section class="quote-block">
-          <blockquote class="quote">
-            Simplicity is prerequisite for reliability.
-            <footer>— Edsger W. Dijkstra</footer>
-          </blockquote>
-        </section>
-
-        <!-- Signoff: Credits and copyright -->
-        <footer class="footer">
-          <p>© 2026 AnirudhS aka aspartic</p>
-          <p>Built with Love, LLMs, Curiosity and Coffee</p>
-
-        </footer>
-
-        <div aria-hidden class="band-grid bottom"></div>
-      </main>
+      <div class="w-full py-space-sm flex flex-col sm:flex-row items-center justify-between text-on-surface-variant font-body-sm text-body-sm opacity-60 gap-2">
+        <p>© 2026 Anirudh Sahu (aspartic) · Built with Love, LLMs, Curiosity and Coffee</p>
+        <p class="font-code-base text-badge-label tracking-widest uppercase text-terracotta-accent">DEPLOYED_STABLE // REV_0.8.5</p>
+      </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- Command Center: Power-user navigation for those who like shortcuts -->
+  <!-- COMMAND PALETTE MODAL OVERLAY -->
   <div id="commandPalette" class="cm-overlay" style="display: none;">
     <div class="cm-modal">
       <div class="cm-header">
-        <input type="text" id="cmInput" placeholder="Type a command or search..." autocomplete="off">
+        <span class="material-symbols-outlined text-terracotta-accent text-[20px]">search</span>
+        <input type="text" id="cmInput" placeholder="Type a command or search projects/papers..." autocomplete="off" />
+        <span class="font-code-base text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line text-on-surface-variant">ESC</span>
       </div>
-      <div class="cm-list" id="cmList">
-        <div class="cm-item" data-action="home">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-          <span>Go to Home</span>
-          <kbd>H</kbd>
-        </div>
-        <div class="cm-item" data-action="projects">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-            <line x1="8" y1="21" x2="16" y2="21" />
-            <line x1="12" y1="17" x2="12" y2="21" />
-          </svg>
-          <span>View Projects</span>
-          <kbd>P</kbd>
-        </div>
-        <div class="cm-item" data-action="blogs">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span>Read Blogs</span>
-          <kbd>B</kbd>
-        </div>
-        <div class="cm-item" data-action="research">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-          </svg>
-          <span>Research Papers</span>
-          <kbd>R</kbd>
-        </div>
-        <div class="cm-item" data-action="theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5" />
-            <path
-              d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-          </svg>
-          <span>Toggle Theme</span>
-          <kbd>T</kbd>
-        </div>
-        <div class="cm-item" data-action="copy-email">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span>Copy Email</span>
-          <kbd>E</kbd>
-        </div>
-        <div class="cm-item" data-action="resume">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <path d="M14 2v6h6" />
-          </svg>
-          <span>View Resume</span>
-          <kbd>M</kbd>
-        </div>
-        <div class="cm-item" data-action="top">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-          <span>Back to Top</span>
-          <kbd>U</kbd>
-        </div>
-      </div>
+      <div class="cm-list" id="cmList"></div>
       <div class="cm-footer">
-        <span><kbd>↑↓</kbd> to navigate</span>
-        <span><kbd>↵</kbd> to select</span>
-        <span><kbd>esc</kbd> to close</span>
+        <span>Use <kbd class="px-1 py-0.5 rounded bg-surface-carbon border border-slate-line">↑</kbd> <kbd class="px-1 py-0.5 rounded bg-surface-carbon border border-slate-line">↓</kbd> to navigate</span>
+        <span><kbd class="px-1 py-0.5 rounded bg-surface-carbon border border-slate-line">↵</kbd> to select</span>
       </div>
     </div>
   </div>
 
-  <!-- The Office Guard: A sleepy pixel companion to keep the page cozy -->
-  <div class="pixel-pet" aria-label="Sleeping pixel cat" onclick="petMeow()">
-    <div id="petMeow" class="pet-meow">Meow!</div>
-    <div class="pet-body">
-      <div class="pet-tail"></div>
-      <div class="pet-ears"></div>
-      <div class="pet-eyes">
-        <div class="eye"></div>
-        <div class="eye"></div>
-      </div>
-      <div class="pet-mouth"></div>
-    </div>
-    <div class="pet-zzzs">
-      <span>z</span>
-      <span>z</span>
-      <span>z</span>
-    </div>
+  <!-- MICRO-INTERACTION TOAST NOTIFICATION -->
+  <div class="fixed bottom-6 right-6 px-4 py-2 rounded-lg bg-paper-cream text-charcoal-ink font-code-base text-body-sm shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none" id="toast">
+    <span class="material-symbols-outlined text-code-green text-[18px]">check_circle</span>
+    <span id="toastMsg">Copied profile markdown!</span>
   </div>
 
+  <!-- Client Script Bundle -->
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-high": "#2a2a2c", "secondary-fixed": "#ffddb8", "primary-fixed": "#ffdbd1", "error": "#ffb4ab", "on-primary-fixed": "#3b0900", "on-tertiary": "#003914", "secondary": "#ffb95f", "on-tertiary-fixed-variant": "#005320", "surface-container-lowest": "#0e0e10", "primary-fixed-dim": "#ffb5a1", "surface-variant": "#353437", "inverse-surface": "#e5e1e4", "background": "#131315", "tape-cream": "rgba(255, 247, 214, 0.45)", "outline-variant": "#59413b", "tertiary-container": "#13a74a", "primary-container": "#f1643c", "error-container": "#93000a", "on-surface-variant": "#e1bfb7", "inverse-primary": "#ad330e", "code-green": "#40C463", "surface-container-highest": "#353437", "on-tertiary-container": "#003210", "outline": "#a88a82", "on-primary-fixed-variant": "#882000", "surface-tint": "#ffb5a1", "on-primary": "#601400", "surface-carbon": "#0E0E10", "surface-carbon-subtle": "#1C1917", "surface": "#131315", "on-background": "#e5e1e4", "secondary-fixed-dim": "#ffb95f", "surface-carbon-elevated": "#141417", "on-secondary-fixed": "#2a1700", "tertiary-fixed-dim": "#5edf7a", "surface-container": "#201f21", "slate-line": "#2E2E35", "inverse-on-surface": "#313032", "paper-cream-muted": "#F5EED0", "surface-container-low": "#1b1b1d", "on-secondary": "#472a00", "surface-bright": "#39393b", "amber-highlight": "#F59E0B", "on-error-container": "#ffdad6", "secondary-container": "#ee9800", "terracotta-accent": "#E85D36", "on-tertiary-fixed": "#002108", "charcoal-ink": "#18181B", "on-surface": "#e5e1e4", "on-secondary-fixed-variant": "#653e00", "primary": "#ffb5a1", "tertiary": "#5edf7a", "on-error": "#690005", "surface-dim": "#131315", "paper-cream": "#FFF7D6", "on-primary-container": "#541000", "on-secondary-container": "#5b3800", "tertiary-fixed": "#7bfc94" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-3xl": "64px", "gutter": "24px", "space-sm": "12px", "space-2xl": "48px", "space-xl": "32px", "space-xs": "8px", "space-lg": "24px", "space-md": "16px", "space-xxs": "4px", "space-4xl": "96px", "container-max": "860px" }, "fontFamily": { "display-hero": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ], "headline-md": [ "Inter" ], "hand-drawn-accent": [ "Inter" ], "body-lg": [ "Inter" ], "code-base": [ "JetBrains Mono" ], "badge-label": [ "JetBrains Mono" ], "body-md": [ "Inter" ], "display-hero-mobile": [ "Inter" ] }, "fontSize": { "display-hero": [ "48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "headline-lg": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "hand-drawn-accent": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "code-base": [ "13px", { "lineHeight": "20px", "fontWeight": "500" } ], "badge-label": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "body-md": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ], "display-hero-mobile": [ "32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" } ] } } } };</script></head><body class="bg-surface-carbon text-on-surface font-body-md text-body-md antialiased min-h-screen relative selection:bg-terracotta-accent selection:text-paper-cream"><div class="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#2E2E35_1px,transparent_1px)] [background-size:24px_24px] z-0"></div><header class="fixed top-0 w-full z-50 flex items-center justify-center pt-space-md px-gutter pointer-events-none"><div class="h-16 w-full max-w-container-max mx-auto flex items-center justify-between pointer-events-auto bg-surface-container-lowest/80 backdrop-blur-xl rounded-full px-space-md shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-code-green animate-pulse"></span><span class="font-code-base text-code-base text-on-surface-variant">aspartic.sys</span></div><nav class="flex items-center gap-space-xxs p-1 rounded-full bg-surface-carbon/60" data-active-classes="bg-surface-container-highest text-on-surface font-semibold"><a aria-current="page" class="px-space-md py-1.5 rounded-full transition-all duration-200 bg-surface-container-highest text-on-surface font-semibold" data-path="about" href="#about">About</a><a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" data-path="lately" href="#lately">Lately</a><a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" data-path="experience" href="#experience">Experience</a><a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200" data-path="projects" href="#projects">Projects</a></nav><div class="flex items-center gap-space-sm"><a class="px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-headline-md text-body-sm font-semibold hover:bg-terracotta-accent transition-all duration-200 shadow-sm" data-path="connect" href="https://x.com/Aspartic2314" rel="noopener" target="_blank">Connect</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-inner"><span class="material-symbols-outlined text-on-primary text-[18px]">terminal</span></div></div></div></header><main class="relative z-10 w-full pt-16"><div class="flex flex-col w-full items-center text-on-surface select-none">
+<!-- Micro Utilities & Playful Command Chips Bar -->
+<div class="w-full max-w-container-max mx-auto px-gutter mb-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs py-space-xs px-space-sm rounded-full bg-surface-container-lowest/80 text-on-surface-variant font-code-base text-badge-label shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-terracotta-accent animate-ping"></span>
+<span class="text-on-surface font-semibold tracking-tight">Trying to turn caffeine into code</span>
+<span class="opacity-60 hidden sm:inline">· Learning, building, repeating</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-2.5 py-1 rounded-full bg-surface-carbon-elevated hover:bg-surface-container-high transition-colors flex items-center gap-1 text-on-surface-variant hover:text-primary" id="copyMdBtn">
+<span class="material-symbols-outlined text-[12px]">terminal</span>
+<span>copy profile .md</span>
+</button>
+<a class="px-2.5 py-1 rounded-full bg-surface-carbon-elevated hover:bg-surface-container-high transition-colors flex items-center gap-1 text-on-surface-variant hover:text-secondary" href="https://claude.ai" rel="noopener" target="_blank">
+<span class="material-symbols-outlined text-[12px]">smart_toy</span>
+<span class="hidden md:inline">ask abt me in</span> Claude
+        </a>
+</div>
+</div>
+</div>
+<!-- HERO PROFILE SECTION: Polaroid + Bio Parchment -->
+<section class="w-full max-w-container-max mx-auto px-gutter mb-space-3xl relative" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-start">
+<!-- Left Polaroid Card -->
+<div class="md:col-span-4 flex flex-col items-center sm:items-start group">
+<div class="relative transition-all duration-300 transform -rotate-3 hover:rotate-0 hover:-translate-y-1.5 hover:shadow-2xl cursor-pointer">
+<!-- Washi Tape Effect at top of Polaroid -->
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-20 h-6 bg-tape-cream backdrop-blur-sm shadow-sm rotate-2 z-20 pointer-events-none" style="clip-path: polygon(4% 0%, 96% 2%, 99% 98%, 2% 94%);"></div>
+<div class="p-3 pb-6 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_32px_-4px_rgba(0,0,0,0.6)] w-56 sm:w-60 flex flex-col items-center">
+<div class="w-full aspect-square rounded-md overflow-hidden bg-surface-carbon-elevated relative shadow-inner mb-3">
+<img class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-500" data-alt="A candid monochrome film photograph of a young Indian male engineering student working on tech and hardware in a college lab or desk setup with subtle ambient warm desk lamp light, authentic, retro camera grain, polaroid style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNShpeK1ChFldjuFH1ntAwoQPDyzI_ImnfIHYTGPlccHdn52AZlZD608JiOIH-wsuGVRPxzfNHQVvYWzC0z43o05KpJaONeZP5pMFx1jAHh4l4NUi8SB1MWFtaQ6LdO-2Zl9rIsidwtnzYJlt_0C2YYV7ceHV6LVsxQCB5u6UDgOZ_mqKu3YsijpGcbXHTAYJ_bltbo5QQM4lXPqZUTdjvPC1Pla89kTB_Miv0NKMItNokncWWUAk"/>
+<div class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-surface-carbon/80 text-paper-cream font-code-base text-[10px] backdrop-blur-sm">
+                REC ● 24FPS
+              </div>
+</div>
+<div class="w-full flex items-center justify-between px-1">
+<span class="font-code-base text-badge-label font-semibold tracking-wider text-neutral-800">ANIRUDH_S.JPG</span>
+<span class="font-code-base text-[10px] text-neutral-500">2026.SH</span>
+</div>
+</div>
+<!-- Click sticker -->
+<span class="absolute -bottom-3 -right-2 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-code-base text-[10px] font-bold shadow-md transform rotate-6 pointer-events-none">
+            Click!
+          </span>
+</div>
+</div>
+<!-- Right Bio & Dynamic Credentials -->
+<div class="md:col-span-8 flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div>
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight flex items-center gap-2">
+              Anirudh Sahu
+              <span class="material-symbols-outlined text-terracotta-accent text-[28px]" title="Craftsman verified">verified</span>
+</h1>
+<p class="font-code-base text-code-base text-primary-fixed-dim mt-1">
+              ECE student · ML &amp; dev · aspartic
+            </p>
+</div>
+<!-- Social Icon Badges -->
+<div class="flex items-center gap-1.5">
+<a class="w-9 h-9 rounded-full bg-surface-container-high hover:bg-terracotta-accent text-on-surface hover:text-paper-cream transition-all flex items-center justify-center shadow-sm" href="https://github.com/aspartic-gthb" rel="noopener" target="_blank" title="GitHub">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</a>
+<a class="w-9 h-9 rounded-full bg-surface-container-high hover:bg-terracotta-accent text-on-surface hover:text-paper-cream transition-all flex items-center justify-center shadow-sm" href="https://x.com/Aspartic2314" rel="noopener" target="_blank" title="X / Twitter">
+<span class="material-symbols-outlined text-[18px]">alternate_email</span>
+</a>
+<a class="w-9 h-9 rounded-full bg-surface-container-high hover:bg-terracotta-accent text-on-surface hover:text-paper-cream transition-all flex items-center justify-center shadow-sm" href="mailto:aspartic.connect@gmail.com" title="Email">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</a>
+<a class="w-9 h-9 rounded-full bg-surface-container-high hover:bg-terracotta-accent text-on-surface hover:text-paper-cream transition-all flex items-center justify-center shadow-sm" href="https://www.instagram.com/asp_artic" rel="noopener" target="_blank" title="Instagram">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</a>
+</div>
+</div>
+<!-- Bio Bullets Styled like Handcrafted Code Rules -->
+<div class="mt-space-xs p-space-md rounded-xl bg-surface-container-low/70 shadow-inner flex flex-col gap-2.5 font-body-md text-on-surface-variant">
+<div class="flex items-start gap-2.5">
+<span class="text-terracotta-accent font-bold mt-0.5 text-[15px]">▶</span>
+<p>
+              ECE undergrad at <span class="text-on-surface font-semibold">NIT Silchar</span> (Class of 2029) epoching between software and hardware.
+            </p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="text-terracotta-accent font-bold mt-0.5 text-[15px]">▶</span>
+<p>
+              Learning, building, and shipping at the edge of <span class="text-secondary font-semibold">ML</span> and modern <span class="text-secondary font-semibold">full-stack dev</span>.
+            </p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="text-terracotta-accent font-bold mt-0.5 text-[15px]">▶</span>
+<p>
+<strong class="text-on-surface font-semibold">Executive Member</strong> at ML Club NIT Silchar (Web Dev lead) &amp; <strong class="text-on-surface font-semibold">Junior Cloud Specialist</strong> at GDG on Campus NIT Silchar.
+            </p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="text-terracotta-accent font-bold mt-0.5 text-[15px]">▶</span>
+<p>
+              Open Source contributor at <span class="text-on-surface font-medium">GSSoC 2026</span> &amp; Space Tech / Electronics with ISRO's <span class="text-on-surface font-medium">IROC-U 2026 Challenge</span>.
+            </p>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="text-terracotta-accent font-bold mt-0.5 text-[15px]">▶</span>
+<p class="text-on-surface">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-terracotta-accent font-code-base text-badge-label font-semibold">SPINNING</span> 
+              Now spinning: <span class="italic text-primary-fixed-dim">Midnight Drive by The Placeholders · Side B</span>.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- GITHUB CONTRIBUTIONS HEATMAP STRIP -->
+<section class="w-full max-w-container-max mx-auto px-gutter mb-space-3xl">
+<div class="p-space-md sm:p-space-lg rounded-xl bg-surface-carbon-elevated shadow-[0_8px_24px_-4px_rgba(0,0,0,0.5)]">
+<div class="flex flex-wrap items-center justify-between pb-space-xs mb-space-xs gap-space-xs font-code-base">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-code-green text-[18px]">terminal</span>
+<span class="text-on-surface font-semibold text-body-sm">GitHub activity</span>
+</div>
+<a class="text-badge-label text-on-surface-variant hover:text-primary transition-colors" href="https://github.com/aspartic-gthb" rel="noopener" target="_blank">
+          @aspartic-gthb
+        </a>
+</div>
+<!-- Month Headers -->
+<div class="w-full overflow-x-auto pb-2">
+<div class="min-w-[680px]">
+<div class="flex justify-between text-[11px] font-code-base text-on-surface-variant opacity-70 mb-1 px-6">
+<span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+</div>
+<!-- Grid visualizer generated via inline SVG for fidelity -->
+<div class="flex items-center gap-2">
+<div class="flex flex-col justify-between text-[9px] font-code-base text-on-surface-variant opacity-60 h-24 py-1">
+<span>Mon</span><span>Wed</span><span>Fri</span>
+</div>
+<!-- Dynamic Simulated Heatmap Matrix -->
+<div class="grid grid-flow-col grid-rows-7 gap-[3px] flex-1">
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></div>
+<div class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-code-base text-badge-label text-on-surface-variant">
+<span class="text-on-surface font-medium">Contributions in the last 365 days · Calculating streak...</span>
+<div class="flex items-center gap-1.5">
+<span>Less</span>
+<span class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"></span>
+<span class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"></span>
+<span class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"></span>
+<span class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"></span>
+<span class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"></span>
+<span>More</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CLOTHESLINE SECTION: "What I've been upto lately" -->
+<section class="w-full max-w-container-max mx-auto px-gutter mb-space-3xl relative" id="lately">
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-1 bg-terracotta-accent rounded-full"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          What I've been <span class="text-terracotta-accent italic">upto lately</span>
+</h2>
+</div>
+<!-- Cat Doodle Icon -->
+<div class="hidden sm:flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+<svg class="w-12 h-8 text-on-surface-variant" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 64 36">
+<path d="M12 28C8 28 4 25 4 20C4 14 9 10 16 10C18 6 22 2 26 5C30 2 34 6 36 10C42 10 46 14 46 20C46 25 42 28 36 28"></path>
+<path d="M46 22C52 24 58 20 60 14"></path>
+<circle cx="20" cy="16" fill="currentColor" r="1.5"></circle>
+<circle cx="30" cy="16" fill="currentColor" r="1.5"></circle>
+<path d="M23 20C24 21 26 21 27 20"></path>
+</svg>
+<span class="font-code-base text-[10px] text-on-surface-variant">purr.sh</span>
+</div>
+</div>
+<!-- The Clothesline Wire -->
+<div class="relative w-full">
+<div class="absolute top-2 left-0 right-0 h-[2px] bg-slate-line/80 z-0"></div>
+<!-- Polaroid Cards Grid (Hung with clothesline pins) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-space-md pt-5 relative z-10">
+<!-- Card 1: ISRO IROC-U 2026 -->
+<div class="group flex flex-col items-center transform -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5">
+<span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+</div>
+<div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px]">
+<div>
+<div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-terracotta-accent text-[36px]">rocket_launch</span>
+<span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">NITS-Yantrarnav</span>
+</div>
+<div class="px-0.5">
+<span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Space Tech</span>
+<h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">ISRO IROC-U 2026</h3>
+<p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                  Probationary Team Member in Electronics Domain for NITS-Yantrarnav.
+                </p>
+</div>
+</div>
+<div class="flex items-center gap-1 pt-2 px-0.5 mt-auto text-neutral-600 font-code-base text-[10px]">
+<span class="material-symbols-outlined text-[14px] text-terracotta-accent">satellite_alt</span>
+<span>Telemetry &amp; Avionics</span>
+</div>
+</div>
+</div>
+<!-- Card 2: GSSoC 2026 -->
+<div class="group flex flex-col items-center transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5">
+<span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+</div>
+<div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px]">
+<div>
+<div class="w-full aspect-[4/3] rounded bg-[#CB3837]/15 overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-secondary text-[36px]">hub</span>
+<span class="font-code-base text-[10px] text-neutral-800 font-bold mt-1">GSSoC 2026</span>
+</div>
+<div class="px-0.5">
+<span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Open Source</span>
+<h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">GSSoC 2026</h3>
+<p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                  Open source contributor building across developer tools and web platforms.
+                </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 px-0.5 mt-auto">
+<a class="text-neutral-600 hover:text-terracotta-accent" href="https://github.com/aspartic-gthb" rel="noopener" target="_blank">
+<span class="material-symbols-outlined text-[15px]">terminal</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Card 3: Obstacle Avoiding Robot -->
+<div class="group flex flex-col items-center transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5">
+<span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+</div>
+<div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px]">
+<div>
+<div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-code-green text-[36px]">precision_manufacturing</span>
+<span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">Arduino · C++</span>
+</div>
+<div class="px-0.5">
+<span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Robotics</span>
+<h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">Obstacle Avoiding Robot</h3>
+<p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                  Autonomous Arduino robot car with ultrasonic sensor navigation in modular C++.
+                </p>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2 px-0.5 mt-auto">
+<a class="text-neutral-600 hover:text-terracotta-accent" href="https://github.com/aspartic-gthb/obstacle-avoiding-robot" rel="noopener" target="_blank">
+<span class="material-symbols-outlined text-[15px]">terminal</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Card 4: Community -->
+<div class="group flex flex-col items-center transform rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5">
+<span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+</div>
+<div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px]">
+<div>
+<div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-amber-highlight text-[36px]">groups</span>
+<span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">ML Club &amp; GDG</span>
+</div>
+<div class="px-0.5">
+<span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Community</span>
+<h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">GDG &amp; ML Club NITS</h3>
+<p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                  Driving web development &amp; cloud operations across campus developer communities.
+                </p>
+</div>
+</div>
+<div class="flex items-center gap-1 pt-2 px-0.5 mt-auto text-neutral-600 font-code-base text-[10px]">
+<span class="material-symbols-outlined text-[14px] text-terracotta-accent">code</span>
+<span>NIT Silchar</span>
+</div>
+</div>
+</div>
+<!-- Card 5: Fun / Vibe -->
+<div class="group flex flex-col items-center transform -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="w-3.5 h-7 rounded-sm bg-[#D4A373] shadow-sm -mb-3 z-30 flex flex-col items-center justify-between py-0.5">
+<span class="w-2.5 h-[1.5px] bg-[#9A6B3D] rounded-full"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#59413b]"></span>
+</div>
+<div class="w-full p-2.5 pb-4 rounded bg-paper-cream text-charcoal-ink shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] flex flex-col justify-between min-h-[260px]">
+<div>
+<div class="w-full aspect-[4/3] rounded bg-surface-carbon-elevated overflow-hidden relative shadow-inner mb-2 flex flex-col items-center justify-center p-2 text-center">
+<span class="material-symbols-outlined text-terracotta-accent text-[36px]">pets</span>
+<span class="font-code-base text-[10px] text-paper-cream font-bold mt-1">purr · epoch</span>
+</div>
+<div class="px-0.5">
+<span class="font-code-base text-badge-label text-terracotta-accent uppercase font-bold">Vibe</span>
+<h3 class="font-headline-md text-[14px] font-bold text-neutral-900 leading-snug">Meow! z z z</h3>
+<p class="font-body-sm text-[11px] text-neutral-700 mt-1 leading-tight">
+                  Caffeine to code pipeline, cat petter &amp; late-night epoching between layers.
+                </p>
+</div>
+</div>
+<div class="flex items-center gap-1 pt-2 px-0.5 mt-auto text-neutral-600 font-code-base text-[10px]">
+<span class="material-symbols-outlined text-[14px] text-terracotta-accent">local_cafe</span>
+<span>caffeine level: max</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EXPERIENCE & EDUCATION NOTEBOOK SHEET SECTION -->
+<section class="w-full max-w-container-max mx-auto px-gutter mb-space-3xl relative" id="experience">
+<!-- Paper Sheet Card styled like off-white tactile parchment -->
+<div class="relative bg-paper-cream text-charcoal-ink p-space-lg sm:p-space-2xl rounded-lg shadow-[0_16px_40px_-8px_rgba(0,0,0,0.7)]">
+<!-- Translucent Washi Tapes at Corners -->
+<div class="absolute -top-3.5 left-8 w-24 h-6 bg-tape-cream rotate-[-3deg] backdrop-blur-sm pointer-events-none" style="clip-path: polygon(3% 0%, 97% 4%, 100% 96%, 0% 92%);"></div>
+<div class="absolute -top-3.5 right-8 w-24 h-6 bg-tape-cream rotate-[4deg] backdrop-blur-sm pointer-events-none" style="clip-path: polygon(0% 4%, 96% 0%, 98% 94%, 2% 98%);"></div>
+<!-- Notebook Sheet Header -->
+<div class="flex flex-wrap items-center justify-between border-b-2 border-neutral-300 pb-space-sm mb-space-lg">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-terracotta-accent"></span>
+<h2 class="font-headline-lg text-headline-lg tracking-tight text-neutral-900">
+            Experience <span class="text-terracotta-accent italic">&amp; education</span>
+</h2>
+</div>
+<span class="font-code-base text-badge-label text-neutral-500 uppercase tracking-wider">
+          DOCUMENT // EXP_REV_05
+        </span>
+</div>
+<!-- Experience Timeline Entries -->
+<div class="space-y-space-lg">
+<!-- Entry 1: ML Club NIT Silchar -->
+<div class="relative pl-6 border-l-2 border-neutral-300 group">
+<span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-terracotta-accent"></span>
+<div class="flex flex-wrap items-baseline justify-between gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-neutral-900">ML Club NIT Silchar</span>
+<span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Web Dev Lead</span>
+</div>
+<span class="font-code-base text-body-sm text-terracotta-accent font-semibold">Silchar, India • Present</span>
+</div>
+<p class="font-body-md text-neutral-700 font-medium mt-1">Executive Member · Web Development</p>
+<div class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+            Developing web applications, community platforms, and MLC-exclusive tools. Leading the development of member-facing merchandise and event systems.
+          </div>
+</div>
+<!-- Entry 2: GDG on Campus -->
+<div class="relative pl-6 border-l-2 border-neutral-300 group">
+<span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neutral-400 group-hover:bg-terracotta-accent transition-colors"></span>
+<div class="flex flex-wrap items-baseline justify-between gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-neutral-900">Google Developers Group (GDG) on Campus</span>
+<span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Cloud Team</span>
+</div>
+<span class="font-code-base text-body-sm text-neutral-600">NIT Silchar • Present</span>
+</div>
+<p class="font-body-md text-neutral-700 font-medium mt-1">Junior Cloud Specialist</p>
+<p class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+            Cloud architecture exploration, infrastructure workshops, hands-on developer labs, and campus tech evangelism across the student developer ecosystem.
+          </p>
+</div>
+<!-- Entry 3: ISRO IROC-U 2026 Challenge -->
+<div class="relative pl-6 border-l-2 border-neutral-300 group">
+<span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neutral-400 group-hover:bg-terracotta-accent transition-colors"></span>
+<div class="flex flex-wrap items-baseline justify-between gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-neutral-900">ISRO IROC-U 2026 Challenge</span>
+<span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Electronics Domain</span>
+</div>
+<span class="font-code-base text-body-sm text-neutral-600">NITS-Yantrarnav • 2026</span>
+</div>
+<p class="font-body-md text-neutral-700 font-medium mt-1">Probationary Team Member · Electronics Domain</p>
+<p class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+            Embedded systems, sensor interfacing, and electronics telemetry for collegiate robotics competition challenges organized under ISRO guidelines.
+          </p>
+</div>
+<!-- Entry 4: India Space Academy -->
+<div class="relative pl-6 border-l-2 border-neutral-300 group">
+<span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-neutral-400 group-hover:bg-terracotta-accent transition-colors"></span>
+<div class="flex flex-wrap items-baseline justify-between gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-neutral-900">India Space Academy</span>
+<span class="font-code-base text-badge-label px-2 py-0.5 rounded bg-neutral-200 text-neutral-700">Avionics</span>
+</div>
+<span class="font-code-base text-body-sm text-neutral-600">India • 2026</span>
+</div>
+<p class="font-body-md text-neutral-700 font-medium mt-1">Advanced Drone Technology Trainee</p>
+<p class="mt-2 text-neutral-800 font-body-sm leading-relaxed">
+            Practical flight telemetry, drone components, flight controller tuning, sensor calibration, and autonomous navigation protocols.
+          </p>
+</div>
+</div>
+<!-- Education Subsection -->
+<div class="mt-space-xl pt-space-lg border-t-2 border-neutral-300">
+<h3 class="font-headline-md text-headline-md text-neutral-900 tracking-tight flex items-center gap-2 mb-space-sm">
+<span class="material-symbols-outlined text-terracotta-accent text-[20px]">school</span>
+          Education
+        </h3>
+<div class="space-y-space-xs">
+<div class="p-space-sm rounded bg-paper-cream-muted/40 border border-neutral-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+<div>
+<h4 class="font-body-lg font-bold text-neutral-900">National Institute of Technology Silchar (NIT Silchar)</h4>
+<p class="font-body-sm text-neutral-700">B.Tech in Electronics &amp; Communication Engineering · CGPA: 7.08/10.0</p>
+</div>
+<div class="text-left sm:text-right font-code-base text-badge-label text-terracotta-accent font-semibold">
+<span>Silchar, India</span><br/>
+<span class="text-neutral-500 font-normal">2025 — 2029</span>
+</div>
+</div>
+<div class="p-space-sm rounded bg-paper-cream-muted/40 border border-neutral-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+<div>
+<h4 class="font-body-lg font-bold text-neutral-900">Purna Vikash Central School</h4>
+<p class="font-body-sm text-neutral-700">Higher Secondary Education · 84%</p>
+</div>
+<div class="text-left sm:text-right font-code-base text-badge-label text-terracotta-accent font-semibold">
+<span>India</span><br/>
+<span class="text-neutral-500 font-normal">2023 — 2025</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PROJECTS PINNED UP SHOWCASE (Corkboard Tilted Cards) -->
+<section class="w-full max-w-container-max mx-auto px-gutter mb-space-4xl relative" id="projects">
+<div class="flex items-center justify-between mb-space-xl">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-1 bg-terracotta-accent rounded-full"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Projects <span class="text-terracotta-accent italic">pinned up</span>
+</h2>
+</div>
+<span class="font-code-base text-badge-label text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-code-green"></span>
+<span>06 / 06 active pins</span>
+</span>
+</div>
+<!-- Tilted Pinned Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Project 1: FIFA Pulse -->
+<div class="relative group transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+<div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full">
+<div>
+<div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+<span class="material-symbols-outlined text-secondary text-[42px]">sports_soccer</span>
+<span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Live Telemetry &amp; SSE</span>
+<div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-terracotta-accent text-paper-cream font-code-base text-[9px] font-bold">
+                World Cup 2026
+              </div>
+</div>
+<div class="flex flex-wrap gap-1 mb-2">
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Node.js</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Express</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">SSE</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Render</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">FIFA Pulse</h3>
+<p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+              Anonymous match-prediction voting platform &amp; live operations telemetry dashboard for the FIFA World Cup 2026 knockouts, featuring single-service architecture and real-time SSE metrics.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+<span class="font-code-base text-[11px] text-terracotta-accent font-semibold">Live Voting Engine</span>
+<div class="flex items-center gap-2">
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/FIFA_Pulse" rel="noopener" target="_blank" title="GitHub">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</a>
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://fifa-pulse.onrender.com/" rel="noopener" target="_blank" title="Live demo">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 2: MLC_merch -->
+<div class="relative group transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+<div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full">
+<div>
+<div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+<span class="material-symbols-outlined text-terracotta-accent text-[42px]">storefront</span>
+<span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Swiss Minimal E-Commerce</span>
+</div>
+<div class="flex flex-wrap gap-1 mb-2">
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">SvelteKit</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">PostgreSQL</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Drizzle</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Upstash</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">MLC_merch</h3>
+<p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+              A SvelteKit exclusive merchandise store for ML Club NIT Silchar with Swiss developer aesthetic, end-to-end checkout, UPI payments via QR code, and Redis OTP verification.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+<span class="font-code-base text-[11px] text-neutral-600 font-semibold">Full Stack Store</span>
+<div class="flex items-center gap-2">
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/MLC_Merch" rel="noopener" target="_blank" title="GitHub">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</a>
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://mlc-merch.vercel.app/" rel="noopener" target="_blank" title="Live demo">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 3: FindInCampus -->
+<div class="relative group transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+<div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full">
+<div>
+<div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+<span class="material-symbols-outlined text-amber-highlight text-[42px]">search_insights</span>
+<span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Gemini AI Vision &amp; MERN</span>
+<div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-highlight text-charcoal-ink font-code-base text-[9px] font-bold">
+                In Progress
+              </div>
+</div>
+<div class="flex flex-wrap gap-1 mb-2">
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">MERN</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Gemini AI</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">React</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">FindInCampus</h3>
+<p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+              AI-driven MERN stack campus lost and found platform. Integrates Gemini AI for image-based semantic item matching and live campus tracking.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+<span class="font-code-base text-[11px] text-neutral-600 font-semibold">Campus AI Tool</span>
+<div class="flex items-center gap-2">
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/FindInCampus" rel="noopener" target="_blank" title="GitHub">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</a>
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://find-in-campus.vercel.app/" rel="noopener" target="_blank" title="Live demo">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 4: Vyapar Setu -->
+<div class="relative group transform rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+<div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full">
+<div>
+<div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+<span class="material-symbols-outlined text-code-green text-[42px]">send</span>
+<span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Hinglish Telegram Bot</span>
+<div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-highlight text-charcoal-ink font-code-base text-[9px] font-bold">
+                In Progress
+              </div>
+</div>
+<div class="flex flex-wrap gap-1 mb-2">
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Python</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">FastAPI</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Telegram API</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">NLP</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Vyapar Setu</h3>
+<p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+              AI-Powered Business Assistant for India's SMBs and Kirana stores via a Hinglish-capable Telegram Bot and real-time web dashboard.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+<span class="font-code-base text-[11px] text-neutral-600 font-semibold">SMB Assistant</span>
+<div class="flex items-center gap-2">
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/vyapar-setu" rel="noopener" target="_blank" title="GitHub">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</a>
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://vyapar-setu.onrender.com/dashboard" rel="noopener" target="_blank" title="Live dashboard">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 5: Resourcely -->
+<div class="relative group transform -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+<div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full">
+<div>
+<div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+<span class="material-symbols-outlined text-secondary text-[42px]">phone_iphone</span>
+<span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Cross-Platform Mobile</span>
+</div>
+<div class="flex flex-wrap gap-1 mb-2">
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">React Native</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Expo</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Firebase</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Resourcely</h3>
+<p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+              Cross-platform mobile app featuring cloud-synced user profiles and secure Firebase Authentication, migrated from native Android Kotlin/SQLite.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+<span class="font-code-base text-[11px] text-neutral-600 font-semibold">Mobile App</span>
+<div class="flex items-center gap-2">
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/Resourcely_Android_App" rel="noopener" target="_blank" title="GitHub">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 6: Obstacle Avoiding Robot -->
+<div class="relative group transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center">
+<div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+<div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full">
+<div>
+<div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+<span class="material-symbols-outlined text-terracotta-accent text-[42px]">smart_toy</span>
+<span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Autonomous Firmware</span>
+</div>
+<div class="flex flex-wrap gap-1 mb-2">
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Arduino</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">C++</span>
+<span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Sensors</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Obstacle Avoiding Robot</h3>
+<p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+              Autonomous robot car that detects and navigates around obstacles in real-time with ultrasonic sensors and modular low-level C++ firmware.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+<span class="font-code-base text-[11px] text-neutral-600 font-semibold">Embedded Systems</span>
+<div class="flex items-center gap-2">
+<a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/obstacle-avoiding-robot" rel="noopener" target="_blank" title="GitHub">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BOTTOM WIREFRAME MOUNTAIN LANDSCAPE & RETRO FOOTER ACCENT -->
+<section class="w-full max-w-container-max mx-auto px-gutter mb-space-2xl text-center flex flex-col items-center">
+<div class="w-full relative opacity-40 hover:opacity-80 transition-opacity duration-300">
+<svg class="w-full h-28" fill="none" viewbox="0 0 860 112" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 100L90 70L160 85L280 35L380 90L480 18L580 80L670 45L760 90L860 55" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.2"></path>
+<path d="M40 105L120 75L210 92L310 40L420 85L480 22L540 75L620 52L720 85L800 60" stroke="#E85D36" stroke-width="1.2"></path>
+<circle cx="480" cy="18" fill="#E85D36" r="3.5"></circle>
+<line stroke="#E85D36" stroke-width="1" x1="480" x2="480" y1="18" y2="4"></line>
+<!-- Small Summit Flag -->
+<polygon fill="#E85D36" points="480,4 492,8 480,12"></polygon>
+</svg>
+</div>
+<div class="flex flex-col items-center gap-2 mt-space-md">
+<p class="font-hand-drawn-accent italic text-on-surface-variant text-body-md">
+        "Simplicity is prerequisite for reliability." — Edsger W. Dijkstra
+      </p>
+<div class="flex items-center gap-space-sm mt-1">
+<span class="w-2 h-2 rounded-full bg-amber-highlight"></span>
+<span class="font-code-base text-badge-label text-on-surface-variant">
+          crafted with carbon, paper, and code • 2026 Anirudh Sahu (aspartic)
+        </span>
+</div>
+<!-- Keyboard Navigation Shortcut Badges -->
+<div class="flex items-center gap-2 mt-2 font-code-base text-[10px] text-on-surface-variant opacity-75">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">H: Home</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">P: Projects</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">B: Bio</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">R: Resume</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line">T: Top</span>
+</div>
+</div>
+</section>
+<!-- Micro-interaction Toast Notification -->
+<div class="fixed bottom-6 right-6 px-4 py-2 rounded-lg bg-paper-cream text-charcoal-ink font-code-base text-body-sm shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none" id="toast">
+<span class="material-symbols-outlined text-code-green text-[18px]">check_circle</span>
+<span id="toastMsg">Copied profile markdown!</span>
+</div>
+<script>
+    const copyBtn = document.getElementById('copyMdBtn');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const md = `# Anirudh Sahu (aspartic)\nECE Undergrad @ NIT Silchar ('29) | ML & Modern Full-Stack Dev\nExecutive Member @ ML Club NITS | Junior Cloud Specialist @ GDG NITS`;
+        navigator.clipboard.writeText(md).then(() => {
+          showToast('Copied profile .md to clipboard!');
+        }).catch(() => {
+          showToast('Ready to connect: aspartic.connect@gmail.com');
+        });
+      });
+    }
+
+    function showToast(msg) {
+      if (!toast) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+  </script>
+</div></main><footer class="relative z-10 w-full mt-space-4xl overflow-hidden bg-surface-container-lowest"><div class="w-full max-w-container-max mx-auto px-gutter pt-space-3xl pb-space-2xl flex flex-col items-center justify-center text-center"><div class="w-full flex items-center justify-between pb-space-lg mb-space-lg"><div class="flex items-center gap-space-sm font-code-base text-code-base text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-amber-highlight"></span><span>system.lat: 24.7577 // lon: 92.7923 [Silchar, IN]</span></div><div class="flex items-center gap-space-md font-code-base text-badge-label"><a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://github.com/aspartic-gthb" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[14px]">terminal</span> GitHub</a><a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://www.linkedin.com" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[14px]">badge</span> LinkedIn</a><a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://x.com/Aspartic2314" rel="noopener" target="_blank"><span class="material-symbols-outlined text-[14px]">alternate_email</span> X/Twitter</a><a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="mailto:aspartic.connect@gmail.com"><span class="material-symbols-outlined text-[14px]">mail</span> Email</a></div></div><div class="w-full py-space-sm flex flex-col sm:flex-row items-center justify-between text-on-surface-variant font-body-sm text-body-sm opacity-60"><p>© 2026 Anirudh Sahu (aspartic) · Built with Love, LLMs, Curiosity and Coffee</p><p class="font-code-base text-badge-label tracking-widest uppercase text-terracotta-accent">DEPLOYED_STABLE // REV_0.8.5</p></div></div><div class="w-full flex justify-center opacity-10 pointer-events-none pb-2"><svg class="w-full max-w-container-max h-16" fill="none" viewbox="0 0 860 64" xmlns="http://www.w3.org/2000/svg"><path class="text-on-surface" d="M0 64L120 28L210 52L340 12L460 48L590 18L720 54L860 22V64H0Z" stroke="currentColor" stroke-dasharray="2 4" stroke-width="1"></path></svg></div></footer></body></html>

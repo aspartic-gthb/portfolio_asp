@@ -1,425 +1,548 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html class="dark" lang="en">
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Projects - Anirudh Sahu</title>
-  <meta name="description" content="Projects built by Anirudh Sahu." />
-  <meta property="og:title" content="Projects - Anirudh Sahu" />
-  <meta property="og:description" content="Projects built by Anirudh Sahu." />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Projects — Anirudh Sahu</title>
+  <meta name="description" content="Projects, systems, and software handcrafted by Anirudh Sahu." />
+  <meta property="og:title" content="Projects — Anirudh Sahu" />
+  <meta property="og:description" content="Projects, systems, and software handcrafted by Anirudh Sahu." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/web_logo.png" />
-  <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/png" href="assets/web_logo.png" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN + Configuration -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#2a2a2c",
+            "secondary-fixed": "#ffddb8",
+            "primary-fixed": "#ffdbd1",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#3b0900",
+            "on-tertiary": "#003914",
+            "secondary": "#ffb95f",
+            "on-tertiary-fixed-variant": "#005320",
+            "surface-container-lowest": "#0e0e10",
+            "primary-fixed-dim": "#ffb5a1",
+            "surface-variant": "#353437",
+            "inverse-surface": "#e5e1e4",
+            "background": "#131315",
+            "tape-cream": "rgba(255, 247, 214, 0.45)",
+            "outline-variant": "#59413b",
+            "tertiary-container": "#13a74a",
+            "primary-container": "#f1643c",
+            "error-container": "#93000a",
+            "on-surface-variant": "#e1bfb7",
+            "inverse-primary": "#ad330e",
+            "code-green": "#40C463",
+            "surface-container-highest": "#353437",
+            "on-tertiary-container": "#003210",
+            "outline": "#a88a82",
+            "on-primary-fixed-variant": "#882000",
+            "surface-tint": "#ffb5a1",
+            "on-primary": "#601400",
+            "surface-carbon": "#0E0E10",
+            "surface-carbon-subtle": "#1C1917",
+            "surface": "#131315",
+            "on-background": "#e5e1e4",
+            "secondary-fixed-dim": "#ffb95f",
+            "surface-carbon-elevated": "#141417",
+            "on-secondary-fixed": "#2a1700",
+            "tertiary-fixed-dim": "#5edf7a",
+            "surface-container": "#201f21",
+            "slate-line": "#2E2E35",
+            "inverse-on-surface": "#313032",
+            "paper-cream-muted": "#F5EED0",
+            "surface-container-low": "#1b1b1d",
+            "on-secondary": "#472a00",
+            "surface-bright": "#39393b",
+            "amber-highlight": "#F59E0B",
+            "on-error-container": "#ffdad6",
+            "secondary-container": "#ee9800",
+            "terracotta-accent": "#E85D36",
+            "on-tertiary-fixed": "#002108",
+            "charcoal-ink": "#18181B",
+            "on-surface": "#e5e1e4",
+            "on-secondary-fixed-variant": "#653e00",
+            "primary": "#ffb5a1",
+            "tertiary": "#5edf7a",
+            "on-error": "#690005",
+            "surface-dim": "#131315",
+            "paper-cream": "#FFF7D6",
+            "on-primary-container": "#541000",
+            "on-secondary-container": "#5b3800",
+            "tertiary-fixed": "#7bfc94"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-3xl": "64px",
+            "gutter": "24px",
+            "space-sm": "12px",
+            "space-2xl": "48px",
+            "space-xl": "32px",
+            "space-xs": "8px",
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-xxs": "4px",
+            "space-4xl": "96px",
+            "container-max": "860px"
+          },
+          fontFamily: {
+            "display-hero": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "hand-drawn-accent": ["Inter"],
+            "body-lg": ["Inter"],
+            "code-base": ["JetBrains Mono"],
+            "badge-label": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "display-hero-mobile": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
-  <div class="page">
-    <!-- Navigation: Keeping things consistent across the site -->
-    <header class="header">
-      <div class="header-inner">
-        <a class="brand" href="./">
-          <img src="assets/as%20logo.png" alt="Logo" class="brand-logo" />
-          <span>aspartic</span>
-        </a>
-        <nav class="nav" id="mainNav">
-          <a href="./">Home</a>
-          <a href="projects.html" class="active">Projects</a>
-          <a href="research.html">Research</a>
-          <a href="blogs.html">Blogs</a>
-        </nav>
-        <button class="cm-hint" onclick="openPalette()" aria-label="Search">
-          <span>Search...</span>
-          <kbd>Ctrl K</kbd>
+<body class="bg-surface-carbon text-on-surface font-body-md text-body-md antialiased min-h-screen relative selection:bg-terracotta-accent selection:text-paper-cream">
+  <div class="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#2E2E35_1px,transparent_1px)] [background-size:24px_24px] z-0"></div>
+
+  <!-- FLOATING PILL HEADER -->
+  <header class="fixed top-0 w-full z-50 flex items-center justify-center pt-space-md px-gutter pointer-events-none">
+    <div class="h-16 w-full max-w-container-max mx-auto flex items-center justify-between pointer-events-auto bg-surface-container-lowest/80 backdrop-blur-xl rounded-full px-space-md shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)] border border-slate-line/50">
+      <a href="./" class="flex items-center gap-space-xs hover:opacity-80 transition-opacity">
+        <span class="w-2 h-2 rounded-full bg-code-green animate-pulse"></span>
+        <span class="font-code-base text-code-base text-on-surface-variant font-medium">aspartic.sys</span>
+      </a>
+
+      <nav class="flex items-center gap-space-xxs p-1 rounded-full bg-surface-carbon/60 overflow-x-auto no-scrollbar max-w-[50%] sm:max-w-none">
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="./">About</a>
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="./#lately">Lately</a>
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="./#experience">Experience</a>
+        <a aria-current="page" class="px-space-md py-1.5 rounded-full transition-all duration-200 bg-surface-container-highest text-on-surface font-semibold text-body-sm whitespace-nowrap" href="projects.html">Projects</a>
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="research.html">Research</a>
+        <a class="px-space-md py-1.5 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="blogs.html">Blogs</a>
+      </nav>
+
+      <div class="flex items-center gap-space-xs sm:gap-space-sm">
+        <a class="px-3 sm:px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-headline-md text-body-sm font-semibold hover:bg-terracotta-accent transition-all duration-200 shadow-sm whitespace-nowrap" href="https://x.com/Aspartic2314" rel="noopener" target="_blank">Connect</a>
+        <button class="w-8 h-8 rounded-full bg-primary hover:bg-terracotta-accent transition-colors flex items-center justify-center shadow-inner cursor-pointer" onclick="openPalette()" aria-label="Open Command Palette (Ctrl+K)" title="Command Palette (Ctrl+K)">
+          <span class="material-symbols-outlined text-on-primary text-[18px]">terminal</span>
         </button>
-        <div class="header-actions">
-          <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
-          <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
-          </button>
-        </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="shell">
-      <div aria-hidden class="side-rail left"></div>
-      <div aria-hidden class="side-rail right"></div>
-      <main class="frame">
-        <div aria-hidden class="band-grid"></div>
+  <!-- MAIN PAGE CONTAINER -->
+  <main class="relative z-10 w-full pt-20">
+    <div class="flex flex-col w-full items-center text-on-surface select-none">
 
-        <!-- Intro: A little context on the work listed here -->
-        <div class="profile" style="padding-bottom: 1.5rem;">
-          <div>
-            <h1>Projects</h1>
-            <p class="profile-tagline">Some things I've built along the way.</p>
+      <!-- Header Notebook Sheet -->
+      <section class="w-full max-w-container-max mx-auto px-gutter mb-space-2xl relative">
+        <div class="relative bg-paper-cream text-charcoal-ink p-space-lg sm:p-space-xl rounded-lg shadow-[0_16px_40px_-8px_rgba(0,0,0,0.7)] border border-[#e8dfbe]">
+          <div class="absolute -top-3.5 left-8 w-24 h-6 bg-tape-cream rotate-[-3deg] backdrop-blur-sm pointer-events-none washi-tape-2"></div>
+          <div class="absolute -top-3.5 right-8 w-24 h-6 bg-tape-cream rotate-[4deg] backdrop-blur-sm pointer-events-none washi-tape-3"></div>
+
+          <div class="flex flex-wrap items-center justify-between border-b-2 border-neutral-300 pb-space-sm mb-space-md">
+            <div>
+              <h1 class="font-display-hero text-2xl sm:text-headline-lg font-bold tracking-tight text-neutral-900">
+                Projects <span class="text-terracotta-accent italic">pinned &amp; shipped</span>
+              </h1>
+              <p class="font-body-sm text-neutral-700 mt-1">
+                A gallery of systems, telemetry engines, full-stack platforms, and hardware firmware built along the way.
+              </p>
+            </div>
+            <span class="font-code-base text-badge-label text-neutral-500 uppercase tracking-wider mt-2 sm:mt-0">
+              ARCHIVE // PROJ_INDEX_06
+            </span>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2 pt-1 font-code-base text-badge-label">
+            <span class="text-neutral-600 font-semibold mr-1">Filter:</span>
+            <button class="px-3 py-1 rounded-full bg-terracotta-accent text-paper-cream font-semibold transition-all cursor-pointer shadow-sm" data-filter="all">All (6)</button>
+            <button class="px-3 py-1 rounded-full bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-medium transition-all cursor-pointer" data-filter="fullstack">Full-Stack</button>
+            <button class="px-3 py-1 rounded-full bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-medium transition-all cursor-pointer" data-filter="mobile">Mobile</button>
+            <button class="px-3 py-1 rounded-full bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-medium transition-all cursor-pointer" data-filter="embedded">Embedded</button>
+            <button class="px-3 py-1 rounded-full bg-neutral-200 hover:bg-neutral-300 text-neutral-800 font-medium transition-all cursor-pointer" data-filter="ai">AI / ML</button>
           </div>
         </div>
+      </section>
 
-        <div class="divider"></div>
+      <!-- Pinned Corkboard Grid -->
+      <section class="w-full max-w-container-max mx-auto px-gutter mb-space-4xl relative">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
 
-        <!-- Showcase: The primary projects I'm proud of -->
-        <section class="block">
-          <h2 class="section-title">Featured Work <span class="rule"></span></h2>
-          <ol class="timeline">
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3><a href="https://github.com/aspartic-gthb/FIFA_Pulse" target="_blank" rel="noreferrer">FIFA Pulse</a></h3>
-                  <div class="tl-actions">
-                    <a href="https://github.com/aspartic-gthb/FIFA_Pulse" target="_blank" rel="noreferrer" class="tl-icon-link" title="GitHub Repository">
-                      <svg class="icon-github" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                      </svg>
-                    </a>
-                    <a href="https://fifa-pulse.onrender.com/" target="_blank" rel="noreferrer" class="tl-pill-link" title="Live Website">
-                      <svg class="icon-website" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                      </svg>
-                      <span>Website</span>
-                    </a>
+          <!-- Project 1: FIFA Pulse -->
+          <div class="relative group transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300" data-category="fullstack">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-secondary text-[42px]">sports_soccer</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Live Telemetry &amp; SSE</span>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-terracotta-accent text-paper-cream font-code-base text-[9px] font-bold">
+                    World Cup 2026
                   </div>
                 </div>
-                <p class="tl-role">Anonymous match-prediction voting platform &amp; live operations telemetry dashboard for the FIFA World Cup 2026 knockouts, featuring single-service Express/Node architecture and real-time SSE metrics stream.</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Type</dt>
-                    <dd>Full-Stack &amp; Cloud Operations</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>2026</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>Node.js</li>
-                  <li>Express</li>
-                  <li>JavaScript</li>
-                  <li>SSE</li>
-                  <li>Render</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3><a href="https://github.com/aspartic-gthb/MLC_Merch" target="_blank" rel="noreferrer">MLC_merch</a></h3>
-                  <div class="tl-actions">
-                    <a href="https://github.com/aspartic-gthb/MLC_Merch" target="_blank" rel="noreferrer" class="tl-icon-link" title="GitHub Repository">
-                      <svg class="icon-github" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                      </svg>
-                    </a>
-                    <a href="https://mlc-merch.vercel.app/" target="_blank" rel="noreferrer" class="tl-pill-link" title="Live Website">
-                      <svg class="icon-website" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                      </svg>
-                      <span>Website</span>
-                    </a>
-                  </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Node.js</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Express</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">SSE</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Render</span>
                 </div>
-                <p class="tl-role">A SvelteKit exclusive merchandise store for the Machine Learning Club of NIT Silchar,
-                  featuring a Swiss developer aesthetic, end-to-end checkout, secure UPI payments via QR code, and OTP
-                  verification via Redis and Resend.</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Type</dt>
-                    <dd>E-commerce & SaaS</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>2026</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>SvelteKit</li>
-                  <li>Tailwind CSS</li>
-                  <li>PostgreSQL</li>
-                  <li>Drizzle ORM</li>
-                  <li>Upstash Redis</li>
-                  <li>Resend API</li>
-                </ul>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">FIFA Pulse</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  Anonymous match-prediction voting platform &amp; live operations telemetry dashboard for the FIFA World Cup 2026 knockouts, featuring single-service Express/Node architecture and real-time Server-Sent Events (SSE) stream.
+                </p>
               </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3><a href="https://github.com/aspartic-gthb/FindInCampus" target="_blank" rel="noreferrer">FindInCampus</a><span class="status-badge progress">In Progress</span></h3>
-                  <div class="tl-actions">
-                    <a href="https://github.com/aspartic-gthb/FindInCampus" target="_blank" rel="noreferrer" class="tl-icon-link" title="GitHub Repository">
-                      <svg class="icon-github" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                      </svg>
-                    </a>
-                    <a href="https://find-in-campus.vercel.app/" target="_blank" rel="noreferrer" class="tl-pill-link" title="Live Website">
-                      <svg class="icon-website" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                      </svg>
-                      <span>Website</span>
-                    </a>
-                  </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-terracotta-accent font-semibold">Live Telemetry Engine</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/FIFA_Pulse" rel="noopener" target="_blank" title="GitHub Repository">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://fifa-pulse.onrender.com/" rel="noopener" target="_blank" title="Live Website">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
                 </div>
-                <p class="tl-role">An AI-driven MERN stack lost and found platform. Integrates Gemini AI for image-based
-                  semantic item matching and real-time statistics tracking.</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Type</dt>
-                    <dd>Web Platform</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>2026</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>MongoDB</li>
-                  <li>Express</li>
-                  <li>React</li>
-                  <li>Node.js</li>
-                  <li>Gemini AI</li>
-                </ul>
               </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3><a href="https://github.com/aspartic-gthb/Resourcely_Android_App" target="_blank" rel="noreferrer">Resourcely</a></h3>
-                  <div class="tl-actions">
-                    <a href="https://github.com/aspartic-gthb/Resourcely_Android_App" target="_blank" rel="noreferrer" class="tl-icon-link" title="GitHub Repository">
-                      <svg class="icon-github" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <p class="tl-role">A cross-platform React Native app featuring cloud-synced user profiles and secure
-                  Firebase Authentication, migrated from an earlier Kotlin/SQLite codebase.</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Type</dt>
-                    <dd>Mobile App</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>2026</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>React Native</li>
-                  <li>Expo</li>
-                  <li>Firebase</li>
-                  <li>Firestore</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span><span class="line"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3><a href="https://github.com/aspartic-gthb/vyapar-setu" target="_blank" rel="noreferrer">Vyapar Setu</a><span class="status-badge progress">In Progress</span></h3>
-                  <div class="tl-actions">
-                    <a href="https://github.com/aspartic-gthb/vyapar-setu" target="_blank" rel="noreferrer" class="tl-icon-link" title="GitHub Repository">
-                      <svg class="icon-github" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                      </svg>
-                    </a>
-                    <a href="https://vyapar-setu.onrender.com/dashboard" target="_blank" rel="noreferrer" class="tl-pill-link" title="Live Website">
-                      <svg class="icon-website" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                      </svg>
-                      <span>Website</span>
-                    </a>
-                  </div>
-                </div>
-                <p class="tl-role">AI-Powered Business Assistant for India's SMBs. Bridges the gap between traditional
-                  Kirana stores and digital management through a Hinglish-capable Telegram Bot and Web Dashboard.</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Type</dt>
-                    <dd>AI & SaaS</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>2026</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>Python</li>
-                  <li>FastAPI</li>
-                  <li>Telegram API</li>
-                  <li>SQLite</li>
-                  <li>NLP</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <div class="tl-rail"><span class="node"></span></div>
-              <div class="tl-content">
-                <div class="tl-header">
-                  <h3><a href="https://github.com/aspartic-gthb/obstacle-avoiding-robot" target="_blank" rel="noreferrer">Obstacle Avoiding Robot</a></h3>
-                  <div class="tl-actions">
-                    <a href="https://github.com/aspartic-gthb/obstacle-avoiding-robot" target="_blank" rel="noreferrer" class="tl-icon-link" title="GitHub Repository">
-                      <svg class="icon-github" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-                <p class="tl-role">An Arduino-based autonomous robot car that uses an ultrasonic sensor to detect and
-                  navigate around obstacles in real-time, built with modular C++ code.</p>
-                <dl class="tl-meta">
-                  <div>
-                    <dt>Type</dt>
-                    <dd>Robotics</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>2026</dd>
-                  </div>
-                </dl>
-                <ul class="tl-tags">
-                  <li>Arduino</li>
-                  <li>C++</li>
-                  <li>Embedded Systems</li>
-                  <li>Sensors</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </section>
+            </div>
+          </div>
 
-        <!-- Signoff: Credits and copyright -->
-        <footer class="footer">
-          <p>© 2026 AnirudhS aka aspartic</p>
-          <p>Built with love, LLMs and Coffee</p>
-        </footer>
+          <!-- Project 2: MLC_merch -->
+          <div class="relative group transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300" data-category="fullstack">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-terracotta-accent text-[42px]">storefront</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Swiss Minimal E-Commerce</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">SvelteKit</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">PostgreSQL</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Drizzle</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Upstash</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">MLC_merch</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  A SvelteKit exclusive merchandise store for ML Club NIT Silchar with Swiss developer aesthetic, end-to-end checkout, UPI dynamic QR code payments, and Upstash Redis OTP verification.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Campus Merchandise</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/MLC_Merch" rel="noopener" target="_blank" title="GitHub Repository">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://mlc-merch.vercel.app/" rel="noopener" target="_blank" title="Live Store">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <div aria-hidden class="band-grid bottom"></div>
-      </main>
+          <!-- Project 3: FindInCampus -->
+          <div class="relative group transform -rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300" data-category="fullstack ai">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-amber-highlight text-[42px]">search_insights</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Gemini AI Vision &amp; MERN</span>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-highlight text-charcoal-ink font-code-base text-[9px] font-bold">
+                    In Progress
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">MERN</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Gemini AI</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">React</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Node</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">FindInCampus</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  AI-driven MERN stack campus lost and found platform. Integrates Google Gemini AI multimodal vision for semantic item similarity search, automated tagging, and live status matching.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Campus AI Tool</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/FindInCampus" rel="noopener" target="_blank" title="GitHub Repository">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://find-in-campus.vercel.app/" rel="noopener" target="_blank" title="Live Preview">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Vyapar Setu -->
+          <div class="relative group transform rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300" data-category="fullstack ai">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-code-green text-[42px]">send</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Hinglish Telegram Bot</span>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-highlight text-charcoal-ink font-code-base text-[9px] font-bold">
+                    In Progress
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Python</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">FastAPI</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Telegram API</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">NLP</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Vyapar Setu</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  AI-Powered Business Assistant for India's SMBs and Kirana stores via a natural Hinglish-capable Telegram Bot, real-time automated ledger, and live web management dashboard.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">SMB Assistant</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/vyapar-setu" rel="noopener" target="_blank" title="GitHub Repository">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://vyapar-setu.onrender.com/dashboard" rel="noopener" target="_blank" title="Live Dashboard">
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Resourcely -->
+          <div class="relative group transform -rotate-2 hover:rotate-0 hover:-translate-y-2 transition-all duration-300" data-category="mobile">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-secondary text-[42px]">phone_iphone</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Cross-Platform Mobile</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">React Native</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Expo</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Firebase</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Resourcely</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  Cross-platform mobile app featuring cloud-synced student study resources, bookmarks, and secure Firebase Authentication, evolved from a native Android Kotlin/SQLite prototype.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Mobile Resource App</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/Resourcely_Android_App" rel="noopener" target="_blank" title="GitHub Repository">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: Obstacle Avoiding Robot -->
+          <div class="relative group transform rotate-1 hover:rotate-0 hover:-translate-y-2 transition-all duration-300" data-category="embedded">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 z-30 flex items-center justify-center pointer-events-none">
+              <div class="w-4 h-4 rounded-full bg-red-600 shadow-[0_3px_8px_rgba(0,0,0,0.6)] flex items-center justify-center border border-red-400">
+                <div class="w-1.5 h-1.5 rounded-full bg-white opacity-80"></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper-cream text-charcoal-ink shadow-[0_12px_30px_-6px_rgba(0,0,0,0.55)] flex flex-col justify-between h-full border border-[#e8dfbe]">
+              <div>
+                <div class="w-full aspect-video rounded bg-surface-carbon-elevated overflow-hidden mb-3 relative shadow-inner flex flex-col items-center justify-center p-3 text-center">
+                  <span class="material-symbols-outlined text-terracotta-accent text-[42px]">smart_toy</span>
+                  <span class="font-code-base text-[11px] text-paper-cream font-bold mt-1">Autonomous Firmware</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-2">
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Arduino</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">C++</span>
+                  <span class="px-2 py-0.5 rounded bg-neutral-200 font-code-base text-[10px] text-neutral-800">Sensors</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold text-neutral-900 leading-snug">Obstacle Avoiding Robot</h3>
+                <p class="font-body-sm text-neutral-700 mt-2 leading-relaxed">
+                  Autonomous robot vehicle that detects obstacles in real-time via ultrasonic HC-SR04 sonar sensors, calculates turn angles, and drives dual servo motors through low-level C++ Arduino firmware.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-4 mt-4 border-t border-neutral-300">
+                <span class="font-code-base text-[11px] text-neutral-600 font-semibold">Embedded Systems</span>
+                <div class="flex items-center gap-2">
+                  <a class="text-neutral-700 hover:text-terracotta-accent transition-colors" href="https://github.com/aspartic-gthb/obstacle-avoiding-robot" rel="noopener" target="_blank" title="GitHub Repository">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BOTTOM WIREFRAME MOUNTAIN LANDSCAPE -->
+      <section class="w-full max-w-container-max mx-auto px-gutter mb-space-2xl text-center flex flex-col items-center">
+        <div class="w-full relative opacity-50 hover:opacity-95 transition-opacity duration-300 select-none">
+          <svg class="w-full h-28 sm:h-32" viewBox="0 0 860 112" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="lossBasinGradProjects" x1="580" y1="20" x2="580" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E85D36" stop-opacity="0.01" />
+                <stop offset="60%" stop-color="#E85D36" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#E85D36" stop-opacity="0.18" />
+              </linearGradient>
+              <linearGradient id="descentPathGradProjects" x1="310" y1="26" x2="580" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="60%" stop-color="#E85D36" />
+                <stop offset="100%" stop-color="#40C463" />
+              </linearGradient>
+              <marker id="vectorArrowProjects" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                <path d="M 0 1 L 5 3 L 0 5 z" fill="#E85D36" />
+              </marker>
+            </defs>
+            <line x1="20" y1="25" x2="840" y2="25" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 4" />
+            <line x1="20" y1="60" x2="840" y2="60" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 4" />
+            <line x1="20" y1="95" x2="840" y2="95" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="4 4" />
+            <line x1="160" y1="15" x2="160" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="320" y1="15" x2="320" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="480" y1="15" x2="480" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="640" y1="15" x2="640" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <line x1="800" y1="15" x2="800" y2="105" stroke="currentColor" stroke-opacity="0.05" stroke-dasharray="4 4" />
+            <ellipse cx="580" cy="100" rx="160" ry="42" stroke="currentColor" stroke-opacity="0.07" stroke-dasharray="3 3" />
+            <ellipse cx="580" cy="100" rx="100" ry="26" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="3 3" />
+            <ellipse cx="580" cy="100" rx="46" ry="12" stroke="currentColor" stroke-opacity="0.14" />
+            <path d="M 240,48 C 300,32 340,24 400,28 C 460,32 500,68 540,92 C 560,102 600,102 620,92 C 660,72 720,54 800,68 L 800,108 L 240,108 Z" fill="url(#lossBasinGradProjects)" />
+            <path d="M 0,60 C 80,48 140,70 220,52 C 280,36 320,24 380,26 C 440,28 480,58 530,90 C 555,102 605,102 630,90 C 680,64 740,56 860,70" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" />
+            <path d="M 120,64 L 160,55 L 200,66 L 250,45 L 300,38 L 335,26 L 375,42 L 415,30 L 450,56 L 485,46 L 515,78 L 545,68 L 565,96 L 595,92 L 580,100" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="3 3" stroke-width="1.2" />
+            <path d="M 330,26 L 395,31 L 455,48 L 510,72 L 550,91 L 580,100" stroke="url(#descentPathGradProjects)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="330" y1="26" x2="385" y2="30" stroke="#f59e0b" stroke-width="1.2" marker-end="url(#vectorArrowProjects)" />
+            <line x1="395" y1="31" x2="445" y2="45" stroke="#E85D36" stroke-width="1.2" marker-end="url(#vectorArrowProjects)" />
+            <line x1="455" y1="48" x2="502" y2="68" stroke="#E85D36" stroke-width="1.2" marker-end="url(#vectorArrowProjects)" />
+            <line x1="510" y1="72" x2="544" y2="88" stroke="#E85D36" stroke-width="1.2" marker-end="url(#vectorArrowProjects)" />
+            <circle cx="330" cy="26" r="3" fill="#f59e0b" />
+            <circle cx="395" cy="31" r="2.5" fill="#E85D36" />
+            <circle cx="455" cy="48" r="2.5" fill="#E85D36" />
+            <circle cx="510" cy="72" r="2.5" fill="#E85D36" />
+            <circle cx="550" cy="91" r="2" fill="#E85D36" />
+            <circle cx="580" cy="100" r="9" stroke="#40C463" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 2" />
+            <circle cx="580" cy="100" r="4.5" fill="#40C463" />
+            <circle cx="580" cy="100" r="2" fill="#18181B" />
+            <line x1="580" y1="100" x2="580" y2="80" stroke="#40C463" stroke-width="1.2" />
+            <polygon points="580,80 596,84.5 580,89" fill="#40C463" />
+            <text x="18" y="24" font-family="monospace" font-size="9" fill="#9ca3af" font-weight="600" letter-spacing="1">LOSS ℒ(θ)</text>
+            <text x="312" y="16" font-family="monospace" font-size="8.5" fill="#f59e0b" font-weight="600">θ₀ [init]</text>
+            <text x="440" y="38" font-family="monospace" font-size="8" fill="#E85D36" font-weight="600">−η∇ℒ(θ)</text>
+            <text x="602" y="86" font-family="monospace" font-size="9" fill="#40C463" font-weight="bold">min ℒ(θ*) · ∇ℒ=0</text>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center gap-2 mt-space-md">
+          <p class="font-hand-drawn-accent italic text-on-surface-variant text-body-md">
+            "Simplicity is prerequisite for reliability." — Edsger W. Dijkstra
+          </p>
+          <div class="flex items-center gap-space-sm mt-1">
+            <span class="w-2 h-2 rounded-full bg-amber-highlight"></span>
+            <span class="font-code-base text-badge-label text-on-surface-variant">
+              crafted with carbon, paper, and code • 2026 Anirudh Sahu (aspartic)
+            </span>
+          </div>
+        </div>
+      </section>
+
     </div>
-  </div>
+  </main>
 
-  <!-- Command Center: For the power users -->
+  <!-- GLOBAL FOOTER -->
+  <footer class="relative z-10 w-full mt-space-4xl overflow-hidden bg-surface-container-lowest border-t border-slate-line/40">
+    <div class="w-full max-w-container-max mx-auto px-gutter pt-space-3xl pb-space-2xl flex flex-col items-center justify-center text-center">
+      <div class="w-full flex flex-col sm:flex-row items-center justify-between pb-space-lg mb-space-lg gap-4">
+        <div class="flex items-center gap-space-sm font-code-base text-code-base text-on-surface-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-highlight"></span>
+          <span>system.lat: 24.7577 // lon: 92.7923 [Silchar, IN]</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-space-md font-code-base text-badge-label">
+          <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://github.com/aspartic-gthb" rel="noopener" target="_blank">
+            <span class="material-symbols-outlined text-[14px]">terminal</span> GitHub
+          </a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://x.com/Aspartic2314" rel="noopener" target="_blank">
+            <span class="material-symbols-outlined text-[14px]">alternate_email</span> X/Twitter
+          </a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="mailto:aspartic.connect@gmail.com">
+            <span class="material-symbols-outlined text-[14px]">mail</span> Email
+          </a>
+        </div>
+      </div>
+      <div class="w-full py-space-sm flex flex-col sm:flex-row items-center justify-between text-on-surface-variant font-body-sm text-body-sm opacity-60 gap-2">
+        <p>© 2026 Anirudh Sahu (aspartic) · Built with Love, LLMs, Curiosity and Coffee</p>
+        <p class="font-code-base text-badge-label tracking-widest uppercase text-terracotta-accent">DEPLOYED_STABLE // REV_0.8.5</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMMAND PALETTE MODAL OVERLAY -->
   <div id="commandPalette" class="cm-overlay" style="display: none;">
     <div class="cm-modal">
       <div class="cm-header">
-        <input type="text" id="cmInput" placeholder="Type a command or search..." autocomplete="off">
+        <span class="material-symbols-outlined text-terracotta-accent text-[20px]">search</span>
+        <input type="text" id="cmInput" placeholder="Type a command or search projects/papers..." autocomplete="off" />
+        <span class="font-code-base text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high border border-slate-line text-on-surface-variant">ESC</span>
       </div>
-      <div class="cm-list" id="cmList">
-        <div class="cm-item" data-action="home">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-          <span>Go to Home</span>
-          <kbd>H</kbd>
-        </div>
-        <div class="cm-item" data-action="projects">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-            <line x1="8" y1="21" x2="16" y2="21" />
-            <line x1="12" y1="17" x2="12" y2="21" />
-          </svg>
-          <span>View Projects</span>
-          <kbd>P</kbd>
-        </div>
-        <div class="cm-item" data-action="blogs">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span>Read Blogs</span>
-          <kbd>B</kbd>
-        </div>
-        <div class="cm-item" data-action="research">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-          </svg>
-          <span>Research Papers</span>
-          <kbd>R</kbd>
-        </div>
-        <div class="cm-item" data-action="theme">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5" />
-            <path
-              d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-          </svg>
-          <span>Toggle Theme</span>
-          <kbd>T</kbd>
-        </div>
-        <div class="cm-item" data-action="copy-email">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-          <span>Copy Email</span>
-          <kbd>E</kbd>
-        </div>
-        <div class="cm-item" data-action="resume">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <path d="M14 2v6h6" />
-          </svg>
-          <span>View Resume</span>
-          <kbd>M</kbd>
-        </div>
-        <div class="cm-item" data-action="top">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-          <span>Back to Top</span>
-          <kbd>U</kbd>
-        </div>
-      </div>
+      <div class="cm-list" id="cmList"></div>
       <div class="cm-footer">
-        <span><kbd>↑↓</kbd> to navigate</span>
-        <span><kbd>↵</kbd> to select</span>
-        <span><kbd>esc</kbd> to close</span>
+        <span>Use <kbd class="px-1 py-0.5 rounded bg-surface-carbon border border-slate-line">↑</kbd> <kbd class="px-1 py-0.5 rounded bg-surface-carbon border border-slate-line">↓</kbd> to navigate</span>
+        <span><kbd class="px-1 py-0.5 rounded bg-surface-carbon border border-slate-line">↵</kbd> to select</span>
       </div>
     </div>
   </div>
 
-  <!-- Sleeping Companion: Keeping the vibe chill -->
-  <div class="pixel-pet" aria-label="Sleeping pixel cat" onclick="petMeow()">
-    <div id="petMeow" class="pet-meow">Meow!</div>
-    <div class="pet-body">
-      <div class="pet-tail"></div>
-      <div class="pet-ears"></div>
-      <div class="pet-eyes">
-        <div class="eye"></div>
-        <div class="eye"></div>
-      </div>
-      <div class="pet-mouth"></div>
-    </div>
-    <div class="pet-zzzs">
-      <span>z</span>
-      <span>z</span>
-      <span>z</span>
-    </div>
+  <!-- MICRO-INTERACTION TOAST NOTIFICATION -->
+  <div class="fixed bottom-6 right-6 px-4 py-2 rounded-lg bg-paper-cream text-charcoal-ink font-code-base text-body-sm shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none" id="toast">
+    <span class="material-symbols-outlined text-code-green text-[18px]">check_circle</span>
+    <span id="toastMsg">Notification</span>
   </div>
 
   <script src="config.js"></script>

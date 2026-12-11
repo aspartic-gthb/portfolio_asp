@@ -1,27 +1,53 @@
 /**
- * Portfolio client bundle — single IIFE loaded on every page that includes script.js.
- * Guards (if element missing) let non-home pages skip heatmap / Last.fm / counter safely.
+ * Crafted Devfolio — Interactive Client Bundle
+ * Handles: Live GitHub Heatmap, Visitor Counter, Command Palette,
+ * Profile Markdown Copy, Toast Notifications, Last.fm scrobbler, and Keyboard Navigation.
  */
 (function () {
-  const root = document.documentElement;
-  const stored = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (stored === 'dark' || (!stored && prefersDark)) root.classList.add('dark');
+  'use strict';
 
-  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      root.classList.toggle('dark');
-      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+  // 1. Toast Notification Helper
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+
+  window.showToast = function (msg) {
+    if (!toast) return;
+    if (toastMsg) toastMsg.textContent = msg;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    clearTimeout(window._toastTimeout);
+    window._toastTimeout = setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-20', 'opacity-0');
+    }, 2600);
+  };
+
+  // 2. Profile Markdown Copy Button
+  const copyBtn = document.getElementById('copyMdBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const md = `# Anirudh Sahu (aspartic)\nECE Undergrad @ NIT Silchar ('29) | ML & Modern Full-Stack Dev\nExecutive Member @ ML Club NITS | Junior Cloud Specialist @ GDG NITS\nGitHub: https://github.com/aspartic-gthb\nEmail: aspartic.connect@gmail.com`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(() => {
+          showToast('Copied profile .md to clipboard!');
+        }).catch(() => {
+          showToast('Ready to connect: aspartic.connect@gmail.com');
+        });
+      } else {
+        showToast('Ready to connect: aspartic.connect@gmail.com');
+      }
     });
-  });
+  }
 
-  // GitHub Heatmap: Fetching my recent coding activity
-  const cells = document.getElementById('heatCells');
-  if (cells) {
+  // 3. GitHub Contributions Heatmap
+  const cellsContainer = document.getElementById('heatCells');
+  if (cellsContainer) {
     const WEEKS = 53;
-    const githubUser = (typeof CONFIG !== 'undefined' && CONFIG.IDENTITY && CONFIG.IDENTITY.GITHUB_USERNAME) 
-      ? CONFIG.IDENTITY.GITHUB_USERNAME 
+    const githubUser = (typeof CONFIG !== 'undefined' && CONFIG.IDENTITY && CONFIG.IDENTITY.GITHUB_USERNAME)
+      ? CONFIG.IDENTITY.GITHUB_USERNAME
       : "aspartic-gthb";
+
+    const colorLevels = ['#e0ebe4', '#8ae1af', '#45bf82', '#00925a', '#005d36'];
 
     function renderHeatmap(weeksArray) {
       const today = new Date();
@@ -45,7 +71,6 @@
       const hasData = weeksArray !== null;
 
       for (let w = 0; w < WEEKS; w++) {
-        cellsHtml += '<div class="heat-week">';
         for (let d = 0; d < 7; d++) {
           const cellDate = new Date(startDate);
           cellDate.setDate(startDate.getDate() + (w * 7 + d));
@@ -59,73 +84,64 @@
             levelVal = weeksArray[w][d].level;
             countVal = weeksArray[w][d].count;
             dateStr = formatDateString(weeksArray[w][d].date);
-          } else {
-            levelVal = 0;
-            countVal = 0;
-            dateStr = dateStrFallback;
           }
 
-          // Prevent future days (e.g. remaining days of the current week) from rendering contributions
-          const cellDateZeroTime = new Date(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate());
-          const todayZeroTime = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-          if (cellDateZeroTime > todayZeroTime) {
+          // Prevent future days
+          const cellDateZero = new Date(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate());
+          const todayZero = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+          if (cellDateZero > todayZero) {
             levelVal = 0;
             countVal = 0;
           }
 
-          cellsHtml += `<div class="heat-cell h${levelVal}" data-count="${countVal}" data-date="${dateStr}"></div>`;
+          const bgColor = colorLevels[Math.min(levelVal, 4)] || colorLevels[0];
+          cellsHtml += `<div class="heat-cell w-[10px] h-[10px] sm:w-[11px] sm:h-[11px] rounded-[2px]" style="background-color: ${bgColor};" data-count="${countVal}" data-date="${dateStr}"></div>`;
         }
-        cellsHtml += '</div>';
       }
-      cells.innerHTML = cellsHtml;
+      cellsContainer.innerHTML = cellsHtml;
     }
 
-    // Interactive tooltip implementation
+    // Heatmap Tooltip
     let tooltip = document.querySelector('.heat-tooltip');
     if (!tooltip) {
       tooltip = document.createElement('div');
       tooltip.className = 'heat-tooltip';
-      const heatCard = document.querySelector('.heat-card');
-      if (heatCard) {
-        heatCard.appendChild(tooltip);
+      const parentSection = cellsContainer.closest('section') || document.body;
+      parentSection.style.position = 'relative';
+      parentSection.appendChild(tooltip);
+    }
+
+    cellsContainer.addEventListener('mouseover', (e) => {
+      const cell = e.target.closest('.heat-cell');
+      if (!cell) return;
+
+      const count = cell.getAttribute('data-count');
+      const date = cell.getAttribute('data-date');
+      if (!date) return;
+
+      const countText = count === '0' ? 'No contributions' : `${count} contribution${count === '1' ? '' : 's'}`;
+      tooltip.innerHTML = `<strong>${countText}</strong> on ${date}`;
+
+      const rect = cell.getBoundingClientRect();
+      const parentRect = tooltip.parentElement.getBoundingClientRect();
+
+      const left = rect.left - parentRect.left + (rect.width / 2);
+      const top = rect.top - parentRect.top;
+
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+      tooltip.style.opacity = '1';
+      tooltip.style.transform = 'translate(-50%, -100%) translateY(-6px) scale(1)';
+    });
+
+    cellsContainer.addEventListener('mouseout', (e) => {
+      if (e.target.closest('.heat-cell')) {
+        tooltip.style.opacity = '0';
+        tooltip.style.transform = 'translate(-50%, -100%) translateY(-4px) scale(0.95)';
       }
-    }
+    });
 
-    const heatCellsContainer = document.getElementById('heatCells');
-    if (heatCellsContainer) {
-      heatCellsContainer.addEventListener('mouseover', (e) => {
-        const cell = e.target.closest('.heat-cell');
-        if (!cell) return;
-
-        const count = cell.getAttribute('data-count');
-        const date = cell.getAttribute('data-date');
-        if (!date) return;
-
-        const countText = count === '0' ? 'No contributions' : `${count} contribution${count === '1' ? '' : 's'}`;
-        tooltip.innerHTML = `<strong>${countText}</strong> on ${date}`;
-
-        const card = document.querySelector('.heat-card');
-        const cardRect = card.getBoundingClientRect();
-        const cellRect = cell.getBoundingClientRect();
-
-        const left = cellRect.left - cardRect.left + (cellRect.width / 2);
-        const top = cellRect.top - cardRect.top;
-
-        tooltip.style.left = `${left}px`;
-        tooltip.style.top = `${top}px`;
-        tooltip.style.opacity = '1';
-        tooltip.style.transform = 'translate(-50%, -100%) translateY(-8px) scale(1)';
-      });
-
-      heatCellsContainer.addEventListener('mouseout', (e) => {
-        if (e.target.closest('.heat-cell')) {
-          tooltip.style.opacity = '0';
-          tooltip.style.transform = 'translate(-50%, -100%) translateY(-4px) scale(0.95)';
-        }
-      });
-    }
-
-    // Live fetching of GitHub contribution graph from jogruber API
+    // Fetch from GitHub Contributions API
     fetch(`https://github-contributions-api.jogruber.de/v4/${githubUser}`)
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -152,7 +168,6 @@
             }
           });
 
-          // Calculate 53 weeks starting from 52 weeks + offset ago
           const startOffset = today.getDay();
           const startDate = new Date(today);
           startDate.setDate(today.getDate() - (52 * 7 + startOffset));
@@ -204,7 +219,6 @@
           }
 
           if (idx >= 0) {
-            // If today has 0 contributions, skip today to check yesterday
             if (sortedContribs[idx].date === todayStr && sortedContribs[idx].count === 0) {
               idx--;
             }
@@ -215,92 +229,40 @@
           }
 
           const heatTotalEl = document.getElementById('heatTotal');
-          const heatStreakEl = document.getElementById('heatStreak');
-          if (heatTotalEl) heatTotalEl.textContent = `${totalInLastYear} contributions in the last 365 days`;
-          if (heatStreakEl) {
-            heatStreakEl.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s4 4 4 8a4 4 0 1 1-8 0c0-2 1-4 4-8z" /></svg> ${streak} day streak`;
+          if (heatTotalEl) {
+            heatTotalEl.textContent = `${totalInLastYear} contributions in the last 365 days · ${streak} day streak`;
           }
 
           renderHeatmap(weeks);
-        } else {
-          renderHeatmap(null);
         }
       })
       .catch(err => {
-        console.error("Failed to fetch GitHub contributions:", err);
-        renderHeatmap(null);
+        console.warn("Using simulated GitHub contributions map:", err.message);
       });
   }
-  // Last.fm widget (markup uses class "spotify" for styling only — not the Spotify API).
-  const lastFmUser = typeof CONFIG !== 'undefined' ? CONFIG.LASTFM_USER : "asparticlistens";
-  const lastFmKey = typeof CONFIG !== 'undefined' ? CONFIG.LASTFM_API_KEY : "";
 
-  const spotifyEl = document.querySelector('.spotify');
-  if (lastFmUser && lastFmKey && spotifyEl) {
-    const updateSpotify = async () => {
-      try {
-        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${lastFmUser}&api_key=${lastFmKey}&format=json&limit=1`);
-        const data = await res.json();
-
-        if (!data.recenttracks || !data.recenttracks.track[0]) return;
-
-        const track = data.recenttracks.track[0];
-        const isPlaying = track['@attr'] && track['@attr'].nowplaying === 'true';
-
-        const titleEl = spotifyEl.querySelector('.title');
-        const subEl = spotifyEl.querySelector('.sub');
-        const imgEls = spotifyEl.querySelectorAll('img');
-        const labelEl = spotifyEl.querySelector('.label');
-        const barsEl = spotifyEl.querySelector('.spotify-bars');
-
-        if (titleEl) titleEl.textContent = track.name;
-        if (subEl) subEl.textContent = `${track.artist['#text']} — ${track.album['#text']}`;
-        imgEls.forEach(imgEl => {
-          imgEl.src = track.image[2]['#text'] || 'assets/album.jpg';
-        });
-
-        if (isPlaying) {
-          spotifyEl.classList.add('is-playing');
-          if (labelEl) labelEl.textContent = "Now spinning";
-          if (barsEl) barsEl.style.display = 'flex';
-        } else {
-          spotifyEl.classList.remove('is-playing');
-          if (labelEl) labelEl.textContent = "Recently played";
-          if (barsEl) barsEl.style.display = 'none';
-        }
-      } catch (err) {
-        console.error("Last.fm fetch error:", err);
-      }
-    };
-
-    updateSpotify();
-    setInterval(updateSpotify, 30000); // Update every 30s
-  }
-
-  // Visitor Counter: Real-time traffic tracking via CounterAPI
+  // 4. Live Visitor Counter
   const viewCountEl = document.getElementById('viewCount');
   if (viewCountEl) {
     const updateCounter = async () => {
       try {
         const namespace = "aspartic-portfolio";
         const key = "main-visits";
-        // Guard using sessionStorage to prevent page reloads/navigation from artificially inflating visits
         const hasVisited = sessionStorage.getItem('visited_portfolio_session');
-        const endpoint = hasVisited 
+        const endpoint = hasVisited
           ? `https://api.counterapi.dev/v1/${namespace}/${key}`
           : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
 
         const response = await fetch(endpoint);
         const data = await response.json();
-        
+
         if (!hasVisited) {
           sessionStorage.setItem('visited_portfolio_session', 'true');
         }
-        
+
         if (data && typeof data.count === 'number') {
           const totalViews = data.count;
-          // Counting up animation for the visitor tally
-          let current = Math.max(0, totalViews - 15);
+          let current = Math.max(0, totalViews - 12);
           viewCountEl.textContent = current.toLocaleString();
           const interval = setInterval(() => {
             current++;
@@ -309,412 +271,167 @@
           }, 40);
         }
       } catch (err) {
-        console.error("CounterAPI error:", err);
-        // Fallback to simulation if API fails so the UI doesn't look broken
+        // Fallback calculation if counter API is unreachable
         const launchDate = new Date('2026-01-01');
         const now = new Date();
         const diffDays = Math.floor((now - launchDate) / (1000 * 60 * 60 * 24));
-        const baseViews = 300;
-        const totalViews = baseViews + (diffDays * 3);
+        const totalViews = 340 + (diffDays * 4);
         viewCountEl.textContent = totalViews.toLocaleString();
       }
     };
     updateCounter();
   }
 
-  // Scroll Animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+  // 5. Last.fm "Now Spinning" Scrobbler
+  const lastFmUser = typeof CONFIG !== 'undefined' ? CONFIG.LASTFM_USER : "asparticlistens";
+  const lastFmKey = typeof CONFIG !== 'undefined' ? CONFIG.LASTFM_API_KEY : "";
+  const spinningEl = document.getElementById('spinningTrack');
+
+  if (lastFmUser && lastFmKey && spinningEl) {
+    const updateNowPlaying = async () => {
+      try {
+        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${lastFmUser}&api_key=${lastFmKey}&format=json&limit=1`);
+        const data = await res.json();
+        if (data && data.recenttracks && data.recenttracks.track && data.recenttracks.track[0]) {
+          const track = data.recenttracks.track[0];
+          spinningEl.textContent = `${track.name} by ${track.artist['#text']}`;
+        }
+      } catch (err) {
+        // Keeps default spinning track
       }
-    });
-  }, { threshold: 0.1 });
+    };
+    updateNowPlaying();
+    setInterval(updateNowPlaying, 35000);
+  }
 
-  document.querySelectorAll('section.block').forEach((el) => {
-    el.classList.add('fade-in');
-    observer.observe(el);
-  });
-
-  // Mobile Menu Toggle
-  window.toggleMobileMenu = () => {
-    const nav = document.getElementById('mainNav');
-    if (nav) nav.classList.toggle('open');
-  };
-
-  // Command palette logic
+  // 6. Command Palette (Ctrl+K)
   const palette = document.getElementById('commandPalette');
   const cmInput = document.getElementById('cmInput');
   const cmList = document.getElementById('cmList');
   let activeIndex = 0;
   let visibleItems = [];
 
-  const projects = [
-    {
-      title: "FIFA Pulse",
-      desc: "Anonymous match-prediction voting & live operations telemetry dashboard for FIFA World Cup 2026.",
-      action: "url:https://fifa-pulse.onrender.com/",
-      type: "Project",
-      category: "Full-Stack / Telemetry"
-    },
-    {
-      title: "MLC_merch",
-      desc: "SvelteKit exclusive merchandise store for Machine Learning Club NIT Silchar.",
-      action: "url:https://mlc-merch.vercel.app/",
-      type: "Project",
-      category: "E-commerce / SaaS"
-    },
-    {
-      title: "FindInCampus",
-      desc: "[In Progress] AI-driven MERN stack lost and found platform with Gemini AI.",
-      action: "url:https://find-in-campus.vercel.app/",
-      type: "Project",
-      category: "MERN Stack / AI"
-    },
-    {
-      title: "Resourcely",
-      desc: "React Native app with Firebase Authentication & Firestore.",
-      action: "url:https://github.com/aspartic-gthb/Resourcely_Android_App",
-      type: "Project",
-      category: "Mobile App"
-    },
-    {
-      title: "Vyapar Setu",
-      desc: "[In Progress] AI-powered Hinglish Telegram business bot & dashboard for SMBs.",
-      action: "url:https://vyapar-setu.onrender.com/dashboard",
-      type: "Project",
-      category: "AI / SaaS"
-    },
-    {
-      title: "Obstacle Avoiding Robot",
-      desc: "Arduino autonomous robot car navigated using C++ and ultrasonic sensors.",
-      action: "url:https://github.com/aspartic-gthb/obstacle-avoiding-robot",
-      type: "Project",
-      category: "Embedded / Robotics"
-    }
+  const defaultCommands = [
+    { title: "Home", desc: "Return to profile overview & bio", action: "url:./", icon: "home" },
+    { title: "Projects", desc: "Browse all pinned & featured projects", action: "url:projects.html", icon: "terminal" },
+    { title: "Research", desc: "Academic ML & DS curated papers", action: "url:research.html", icon: "menu_book" },
+    { title: "Blogs", desc: "Technical articles, thoughts & deep-dives", action: "url:blogs.html", icon: "edit_note" },
+    { title: "FIFA Pulse", desc: "Live match voting platform & SSE telemetry", action: "url:https://fifa-pulse.onrender.com/", icon: "sports_soccer" },
+    { title: "MLC_merch", desc: "SvelteKit Swiss-minimalist campus store", action: "url:https://mlc-merch.vercel.app/", icon: "storefront" },
+    { title: "FindInCampus", desc: "MERN + Gemini AI lost and found tracker", action: "url:https://find-in-campus.vercel.app/", icon: "search_insights" },
+    { title: "Vyapar Setu", desc: "AI-powered SMB Hindi/Hinglish Telegram bot", action: "url:https://vyapar-setu.onrender.com/dashboard", icon: "send" },
+    { title: "Resourcely", desc: "React Native mobile app with Firebase", action: "url:https://github.com/aspartic-gthb/Resourcely_Android_App", icon: "phone_iphone" },
+    { title: "Obstacle Avoiding Robot", desc: "Autonomous Arduino robot with ultrasonic sensors", action: "url:https://github.com/aspartic-gthb/obstacle-avoiding-robot", icon: "precision_manufacturing" },
+    { title: "Copy Profile Markdown", desc: "Copy profile summary to clipboard", action: "copy-profile", icon: "content_copy" },
+    { title: "GitHub Profile", desc: "@aspartic-gthb on GitHub", action: "url:https://github.com/aspartic-gthb", icon: "code" },
+    { title: "X / Twitter", desc: "@Aspartic2314 on X", action: "url:https://x.com/Aspartic2314", icon: "alternate_email" },
+    { title: "Email Me", desc: "aspartic.connect@gmail.com", action: "url:mailto:aspartic.connect@gmail.com", icon: "mail" }
   ];
 
-  const papers = [
-    {
-      title: "Data preprocessing - Tidy data",
-      desc: "Hadley Wickham's foundational paper on data tidying standards.",
-      action: "url:https://vita.had.co.nz/papers/tidy-data.pdf",
-      type: "Paper",
-      category: "Pre-processing & EDA"
-    },
-    {
-      title: "Statistical Modeling: The Two Cultures",
-      desc: "Leo Breiman on data modeling vs algorithmic modeling in statistics.",
-      action: "url:https://projecteuclid.org/download/pdf_1/euclid.ss/1009213726",
-      type: "Paper",
-      category: "General DS"
-    },
-    {
-      title: "Frequentism and Bayesianism: A Python Primer",
-      desc: "Jake VanderPlas' code-first primer comparing statistics approaches.",
-      action: "url:https://arxiv.org/pdf/1411.5018.pdf",
-      type: "Paper",
-      category: "General DS"
-    },
-    {
-      title: "Model Evaluation, Model Selection, and Algorithm Selection",
-      desc: "Sebastian Raschka's guide on ML model evaluation and selection.",
-      action: "url:https://arxiv.org/pdf/1811.12808.pdf",
-      type: "Paper",
-      category: "General ML"
-    },
-    {
-      title: "XGBoost: A Scalable Tree Boosting System",
-      desc: "The original paper describing the tree boosting system that dominates competitions.",
-      action: "url:https://arxiv.org/pdf/1603.02754.pdf",
-      type: "Paper",
-      category: "Boosting"
-    },
-    {
-      title: "Peeking Inside the Black Box (ICE Plots)",
-      desc: "Visualizing feature relationships using Individual Conditional Expectation.",
-      action: "url:https://arxiv.org/pdf/1309.6392.pdf",
-      type: "Paper",
-      category: "Explainable AI"
-    },
-    {
-      title: "A Tutorial on Principal Component Analysis",
-      desc: "Intuitive tutorial on the math and motivation behind PCA dimensionality reduction.",
-      action: "url:https://arxiv.org/pdf/1404.1100.pdf",
-      type: "Paper",
-      category: "Dimensionality Reduction"
-    },
-    {
-      title: "The Netflix Recommender System",
-      desc: "Case study examining the algorithms and innovation behind Netflix recommendations.",
-      action: "url:http://delivery.acm.org/10.1145/2850000/2843948/a13-gomez-uribe.pdf",
-      type: "Paper",
-      category: "Recommenders"
-    },
-    {
-      title: "Attention Is All You Need",
-      desc: "The seminal paper introducing the Transformer architecture and self-attention.",
-      action: "url:https://arxiv.org/pdf/1706.03762.pdf",
-      type: "Paper",
-      category: "Deep Learning"
-    },
-    {
-      title: "Deep Residual Learning for Image Recognition",
-      desc: "Introduces ResNet and residual connections, enabling extremely deep networks.",
-      action: "url:https://arxiv.org/pdf/1512.03385.pdf",
-      type: "Paper",
-      category: "Deep Learning"
-    },
-    {
-      title: "Adam: A Method for Stochastic Optimization",
-      desc: "Presents the Adam optimization algorithm for gradient-based training.",
-      action: "url:https://arxiv.org/pdf/1412.6980.pdf",
-      type: "Paper",
-      category: "Deep Learning"
-    }
-  ];
-
-  const staticItems = [
-    {
-      title: "Go to Home",
-      kbd: "H",
-      action: "home",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>`
-    },
-    {
-      title: "View Projects",
-      kbd: "P",
-      action: "projects",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>`
-    },
-    {
-      title: "Read Blogs",
-      kbd: "B",
-      action: "blogs",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>`
-    },
-    {
-      title: "Research Papers",
-      kbd: "R",
-      action: "research",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></svg>`
-    },
-    {
-      title: "Toggle Theme",
-      kbd: "T",
-      action: "theme",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /></svg>`
-    },
-    {
-      title: "Copy Email",
-      kbd: "E",
-      action: "copy-email",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>`
-    },
-    {
-      title: "View Resume",
-      kbd: "M",
-      action: "resume",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg>`
-    },
-    {
-      title: "Back to Top",
-      kbd: "U",
-      action: "top",
-      icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7" /></svg>`
-    }
-  ];
-
-  const getVisibleItems = () => Array.from(document.querySelectorAll('.cm-item')).filter(item => item.style.display !== 'none');
-
-  const updateActiveItem = () => {
-    visibleItems = getVisibleItems();
-    visibleItems.forEach((item, i) => {
-      item.classList.toggle('active', i === activeIndex);
-      if (i === activeIndex) item.scrollIntoView({ block: 'nearest' });
-    });
-  };
-
-  const renderItem = (item) => {
-    if (item.kbd) {
-      return `
-        <div class="cm-item" data-action="${item.action}">
-          ${item.icon || ''}
-          <span style="flex: 1;">${item.title}</span>
-          <kbd>${item.kbd}</kbd>
-        </div>
-      `;
-    } else {
-      const typeLabel = item.type;
-      const icon = typeLabel === 'Project' ? 
-        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>` : 
-        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>`;
-      return `
-        <div class="cm-item" data-action="${item.action}">
-          ${icon}
-          <div class="cm-item-info">
-            <div class="cm-item-title-row">
-              <span class="cm-item-title">${item.title}</span>
-              <span class="cm-item-type">${typeLabel}</span>
-            </div>
-            <div class="cm-item-desc">${item.desc}</div>
-          </div>
-        </div>
-      `;
-    }
-  };
-
-  const renderPalette = (term = '') => {
-    if (!cmList) return;
-    const cleanTerm = term.toLowerCase().trim();
-    
-    let html = '';
-    
-    if (!cleanTerm) {
-      html = staticItems.map(item => renderItem(item)).join('');
-    } else {
-      const matchedStatic = staticItems.filter(item => 
-        item.title.toLowerCase().includes(cleanTerm)
-      );
-      
-      const matchedProjects = projects.filter(item => 
-        item.title.toLowerCase().includes(cleanTerm) ||
-        item.desc.toLowerCase().includes(cleanTerm) ||
-        (item.category && item.category.toLowerCase().includes(cleanTerm))
-      );
-      
-      const matchedPapers = papers.filter(item => 
-        item.title.toLowerCase().includes(cleanTerm) ||
-        item.desc.toLowerCase().includes(cleanTerm) ||
-        (item.category && item.category.toLowerCase().includes(cleanTerm))
-      );
-      
-      if (matchedStatic.length === 0 && matchedProjects.length === 0 && matchedPapers.length === 0) {
-        html = `<div class="cm-no-results">No results found for "${term}"</div>`;
-      } else {
-        if (matchedStatic.length > 0) {
-          html += `<div class="cm-section-label">Navigation</div>`;
-          html += matchedStatic.map(item => renderItem(item)).join('');
-        }
-        if (matchedProjects.length > 0) {
-          html += `<div class="cm-section-label">Projects</div>`;
-          html += matchedProjects.map(item => renderItem(item)).join('');
-        }
-        if (matchedPapers.length > 0) {
-          html += `<div class="cm-section-label">Research Papers</div>`;
-          html += matchedPapers.map(item => renderItem(item)).join('');
-        }
-      }
-    }
-    
-    cmList.innerHTML = html;
-    activeIndex = 0;
-    updateActiveItem();
-  };
-
-  window.openPalette = () => {
+  window.openPalette = function () {
     if (!palette) return;
     palette.style.display = 'flex';
-    cmInput.focus();
-    cmInput.value = '';
-    renderPalette('');
+    if (cmInput) {
+      cmInput.value = '';
+      cmInput.focus();
+    }
+    renderCommands(defaultCommands);
   };
 
-  const closePalette = () => {
-    if (palette) palette.style.display = 'none';
+  window.closePalette = function () {
+    if (!palette) return;
+    palette.style.display = 'none';
   };
 
-  const handleAction = (action) => {
-    if (!action) return;
-    if (action.startsWith('url:')) {
-      window.open(action.substring(4), '_blank');
-      closePalette();
+  function renderCommands(items) {
+    if (!cmList) return;
+    visibleItems = items;
+    activeIndex = 0;
+    if (items.length === 0) {
+      cmList.innerHTML = '<div class="p-4 text-center text-xs text-on-surface-variant font-code-base opacity-60">No matching commands found.</div>';
       return;
     }
-    switch (action) {
-      case 'home': window.location.href = './'; break;
-      case 'projects': window.location.href = 'projects.html'; break;
-      case 'blogs': window.location.href = 'blogs.html'; break;
-      case 'research': window.location.href = 'research.html'; break;
-      case 'theme': 
-        const themeBtn = document.querySelector('[data-theme-toggle]');
-        if (themeBtn) themeBtn.click();
-        break;
-      case 'resume':
-        window.open('https://drive.google.com/file/d/1Z7ux_5kCLrzZ9N9q4BgLb0wwg825UCfH/view?usp=sharing', '_blank');
-        break;
-      case 'top':
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        break;
-      case 'copy-email': 
-        navigator.clipboard.writeText('anirudhsahu6001@gmail.com');
-        const emailItem = document.querySelector('[data-action="copy-email"] span');
-        if (emailItem) {
-          const originalText = emailItem.textContent;
-          emailItem.textContent = 'Copied!';
-          setTimeout(() => { emailItem.textContent = originalText; }, 2000);
-        }
-        return; 
-    }
-    closePalette();
-  };
+    cmList.innerHTML = items.map((item, idx) => `
+      <div class="cm-item ${idx === 0 ? 'active' : ''}" data-index="${idx}">
+        <span class="material-symbols-outlined text-[18px] text-terracotta-accent">${item.icon || 'terminal'}</span>
+        <div class="flex flex-col">
+          <span class="font-semibold text-on-surface">${item.title}</span>
+          <span class="text-[11px] opacity-70">${item.desc}</span>
+        </div>
+        <kbd class="ml-auto font-code-base text-[10px]">↵</kbd>
+      </div>
+    `).join('');
 
-  // Filter items as you type
-  if (cmInput) {
-    cmInput.addEventListener('input', (e) => {
-      renderPalette(e.target.value);
+    cmList.querySelectorAll('.cm-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.getAttribute('data-index'), 10);
+        executeCommand(visibleItems[idx]);
+      });
     });
   }
 
-  document.addEventListener('keydown', (e) => {
-    // Open palette
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-      e.preventDefault();
-      openPalette();
-      return;
+  function executeCommand(cmd) {
+    if (!cmd) return;
+    closePalette();
+    if (cmd.action === 'copy-profile') {
+      const copyButton = document.getElementById('copyMdBtn');
+      if (copyButton) copyButton.click();
+    } else if (cmd.action.startsWith('url:')) {
+      const targetUrl = cmd.action.replace('url:', '');
+      if (targetUrl.startsWith('http') || targetUrl.startsWith('mailto:')) {
+        window.open(targetUrl, '_blank', 'noopener');
+      } else {
+        window.location.href = targetUrl;
+      }
     }
+  }
 
-    if (palette && palette.style.display === 'flex') {
-      visibleItems = getVisibleItems();
+  if (cmInput) {
+    cmInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      if (!query) {
+        renderCommands(defaultCommands);
+        return;
+      }
+      const filtered = defaultCommands.filter(item =>
+        item.title.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query)
+      );
+      renderCommands(filtered);
+    });
 
-      if (e.key === 'Escape') closePalette();
-      
+    cmInput.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        if (visibleItems.length > 0) {
-          activeIndex = (activeIndex + 1) % visibleItems.length;
-          updateActiveItem();
-        }
-      }
-      
-      if (e.key === 'ArrowUp') {
+        activeIndex = (activeIndex + 1) % visibleItems.length;
+        updateActiveItem();
+      } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        if (visibleItems.length > 0) {
-          activeIndex = (activeIndex - 1 + visibleItems.length) % visibleItems.length;
-          updateActiveItem();
+        activeIndex = (activeIndex - 1 + visibleItems.length) % visibleItems.length;
+        updateActiveItem();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (visibleItems[activeIndex]) {
+          executeCommand(visibleItems[activeIndex]);
         }
+      } else if (e.key === 'Escape') {
+        closePalette();
       }
-      
-      if (e.key === 'Enter' && visibleItems[activeIndex]) {
-        const action = visibleItems[activeIndex].getAttribute('data-action');
-        handleAction(action);
-      }
+    });
+  }
 
-      // Quick shortcuts (only when not searching)
-      if (!cmInput.value) {
-        const key = e.key.toLowerCase();
-        const shortcuts = {
-          'h': 'home', 'p': 'projects', 'b': 'blogs', 'r': 'research',
-          't': 'theme', 'e': 'copy-email', 'u': 'top', 'm': 'resume'
-        };
-        if (shortcuts[key]) {
-          e.preventDefault();
-          handleAction(shortcuts[key]);
-        }
+  function updateActiveItem() {
+    if (!cmList) return;
+    const items = cmList.querySelectorAll('.cm-item');
+    items.forEach((item, idx) => {
+      if (idx === activeIndex) {
+        item.classList.add('active');
+        item.scrollIntoView({ block: 'nearest' });
+      } else {
+        item.classList.remove('active');
       }
-    }
-  });
+    });
+  }
 
   if (palette) {
     palette.addEventListener('click', (e) => {
@@ -722,97 +439,152 @@
     });
   }
 
-  // Delegate clicks to items (works even after filtering)
-  if (cmList) {
-    cmList.addEventListener('click', (e) => {
-      const item = e.target.closest('.cm-item');
-      if (item) handleAction(item.getAttribute('data-action'));
-    });
-    
-    cmList.addEventListener('mouseover', (e) => {
-      const item = e.target.closest('.cm-item');
-      if (item) {
-        visibleItems = getVisibleItems();
-        const idx = visibleItems.indexOf(item);
-        if (idx !== -1) {
-          activeIndex = idx;
-          updateActiveItem();
+  // 7. Global Keyboard Shortcuts
+  window.addEventListener('keydown', (e) => {
+    // Check if user is typing in an input
+    const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      if (palette && palette.style.display === 'flex') {
+        closePalette();
+      } else {
+        openPalette();
+      }
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      closePalette();
+      return;
+    }
+
+    if (!isTyping) {
+      const key = e.key.toLowerCase();
+      if (key === 'h') {
+        window.location.href = './';
+      } else if (key === 'p') {
+        const projSec = document.getElementById('projects');
+        if (projSec) {
+          projSec.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.location.href = 'projects.html';
         }
+      } else if (key === 'r') {
+        window.location.href = 'research.html';
+      } else if (key === 'b') {
+        const aboutSec = document.getElementById('about');
+        if (aboutSec) {
+          aboutSec.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.location.href = 'blogs.html';
+        }
+      } else if (key === 'e') {
+        const expSec = document.getElementById('experience');
+        if (expSec) expSec.scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 't') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  });
+
+  // 8. Projects Page Filter Buttons (if present on projects.html)
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  const projectCards = document.querySelectorAll('[data-category]');
+
+  if (filterBtns.length > 0 && projectCards.length > 0) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-terracotta-accent', 'text-paper-cream');
+          b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+        btn.classList.add('bg-terracotta-accent', 'text-paper-cream');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  // 9. Tactile Cat Doodle Interaction & Web Audio Synthesizer
+  function playCatMeow() {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const ctx = new AudioContextClass();
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1150, ctx.currentTime);
+      filter.Q.setValueAtTime(2.8, ctx.currentTime);
+
+      const now = ctx.currentTime;
+      // Playful kitten frequency sweep curve:
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(820, now + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(1080, now + 0.24);
+      osc.frequency.exponentialRampToValueAtTime(540, now + 0.52);
+
+      // Volume envelope with gentle attack & decay:
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.16, now + 0.07);
+      gain.gain.setValueAtTime(0.16, now + 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.54);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.55);
+    } catch (e) {
+      console.warn('AudioContext disabled or error:', e);
+    }
+  }
+
+  const catBtn = document.getElementById('catDoodleBtn');
+  const catBubble = document.getElementById('catBubble');
+  if (catBtn) {
+    const meowPhrases = ['meow! 🐾', 'purrrr ฅ^•ﻌ•^ฅ', 'mew! ✨', 'click! 🧶', 'meoww~'];
+    let meowIdx = 0;
+
+    function triggerCatDoodle() {
+      catBtn.classList.remove('meowing');
+      void catBtn.offsetWidth; // force CSS reflow
+      catBtn.classList.add('meowing');
+      playCatMeow();
+
+      if (catBubble) {
+        catBubble.textContent = meowPhrases[meowIdx % meowPhrases.length];
+        meowIdx++;
+        catBubble.classList.add('active');
+        clearTimeout(catBtn._bubbleTimer);
+        catBtn._bubbleTimer = setTimeout(() => {
+          catBubble.classList.remove('active');
+        }, 1500);
+      }
+    }
+
+    catBtn.addEventListener('click', triggerCatDoodle);
+    catBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerCatDoodle();
       }
     });
   }
 
-  // Interactive Pixel Pet State Machine & Logic
-  const pet = document.querySelector('.pixel-pet');
-  const petBubble = document.getElementById('petMeow');
-  
-  const meowMessages = [
-    "Meow! Try pressing Ctrl+K to search all pages, projects, and papers! 🔍",
-    "Prrr... ECE + Machine Learning is the future! ⚡",
-    "I'm the official portfolio bug catcher! 🐛",
-    "Time for a coffee break? ☕",
-    "Meow! Working hard or hardly working?",
-    "Keep coding, you're doing amazing! 💻",
-    "Did you see the ISRO space challenge under Experience? 🚀",
-    "Attention is indeed all you need! 🧠",
-    "Check out FindInCampus in the Projects tab! 🏫",
-    "Purrr... Life is better in monospace."
-  ];
-
-  let petStateTimeout = null;
-  let meowTimeout = null;
-
-  window.petMeow = () => {
-    if (!pet || !petBubble) return;
-    
-    clearTimeout(petStateTimeout);
-    clearTimeout(meowTimeout);
-    
-    pet.classList.remove('is-sleeping');
-    pet.classList.add('is-awake', 'is-purring');
-    
-    const msg = meowMessages[Math.floor(Math.random() * meowMessages.length)];
-    petBubble.textContent = msg;
-    
-    petBubble.style.display = 'block';
-    petBubble.style.animation = 'none';
-    petBubble.offsetHeight; // force reflow
-    petBubble.style.animation = 'meow-fade 3.5s forwards';
-    
-    meowTimeout = setTimeout(() => {
-      petBubble.style.display = 'none';
-      pet.classList.remove('is-purring');
-    }, 3500);
-    
-    petStateTimeout = setTimeout(() => {
-      pet.classList.remove('is-awake', 'is-purring');
-    }, 8000);
-  };
-
-  if (pet) {
-    pet.addEventListener('mouseenter', () => {
-      pet.classList.add('is-awake');
-    });
-    pet.addEventListener('mouseleave', () => {
-      if (!pet.classList.contains('is-purring')) {
-        pet.classList.remove('is-awake');
-      }
-    });
-  }
-
-  // Custom Terminal Cursor Logic
-  const cursor = document.createElement('div');
-  cursor.className = 'custom-cursor';
-  document.body.appendChild(cursor);
-
-  document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-  });
-
-  // Event delegation for custom cursor hovering states
-  document.addEventListener('mouseover', (e) => {
-    const isHovering = e.target.closest('a, button, .cm-hint, .pixel-pet, .avatar, .tech-item, .cm-item');
-    cursor.classList.toggle('hovering', !!isHovering);
-  });
 })();
